@@ -1,0 +1,8 @@
+# 학생 자료가 실수로 올라가지 않게 막음
+*.xls*
+*.csv
+*.ods
+*.hwp*
+*.zip
+!sheet-template.xlsx
+__pycache__/
