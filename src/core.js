@@ -431,11 +431,39 @@ const SPELL = [
   ['컨텐츠', '콘텐츠'], ['메세지', '메시지'], ['리더쉽', '리더십'], ['멤버쉽', '멤버십'], ['파트너쉽', '파트너십'], ['프리젠테이션', '프레젠테이션'], ['악세사리', '액세서리'], ['어플리케이션', '애플리케이션'], ['메뉴얼', '매뉴얼'], ['네비게이션', '내비게이션'],
   ['타겟', '타깃'], ['블럭', '블록'], ['레포트', '리포트'], ['워크샵', '워크숍'], ['팜플렛', '팸플릿'], ['앙케이트', '앙케트'], ['케릭터', '캐릭터'], ['데이타', '데이터'], ['디지탈', '디지털'], ['로보트', '로봇'], ['스케쥴', '스케줄'], ['비젼', '비전'], ['카톨릭', '가톨릭'],
   ['우리 나라', '우리나라'], ['뿐만아니라', '뿐만 아니라'], ['뿐 만 아니라', '뿐만 아니라'], ['여러가지', '여러 가지'], ['몇가지', '몇 가지'], ['첫번째', '첫 번째'],
-].map(([a, b]) => [new RegExp(a, 'g'), () => b]).concat([
+  ['어떻해', '어떡해'], ['오랜동안', '오랫동안'], ['요세', '요새'], ['건들이', '건드리'], ['구렛나루', '구레나룻'], ['널부러', '널브러'], ['닥달', '닦달'], ['덤테기', '덤터기'], ['되물림', '대물림'], ['뒷처리', '뒤처리'], ['뒷풀이', '뒤풀이'],
+  ['맛배기', '맛보기'], ['무릎쓰', '무릅쓰'], ['미쳐 못', '미처 못'], ['바램을', '바람을'], ['바램이', '바람이'], ['발자욱', '발자국'], ['부주위', '부주의'], ['설겆이', '설거지'], ['승락', '승낙'], ['쑥맥', '숙맥'], ['안절부절하', '안절부절못하'], ['애띤', '앳된'], ['어줍잖', '어쭙잖'], ['얼키고설', '얽히고설'],
+  ['유래없', '유례없'], ['유래 없', '유례없'], ['으례', '으레'], ['인권비', '인건비'], ['임마', '인마'], ['있다가 다시', '이따가 다시'], ['잠궜', '잠갔'], ['장농', '장롱'], ['절대절명', '절체절명'], ['주워진', '주어진'], ['주위깊', '주의 깊'], ['주의깊', '주의 깊'], ['책임감있', '책임감 있'], ['천상 ', '천생 '],
+  ['체계잡', '체계 잡'], ['통털어', '통틀어'], ['풍지박산', '풍비박산'], ['하마트면', '하마터면'], ['해꼬지', '해코지'], ['핼쓱', '핼쑥'], ['흐트려', '흩트려'], ['흩으러', '흐트러'], ['끈임없', '끊임없'], ['끊임 없', '끊임없'], ['거침 없', '거침없'], ['꾸준 히', '꾸준히'], ['서스럼', '스스럼'], ['아낌 없', '아낌없'], ['변함 없', '변함없'],
+  ['열심이 ', '열심히 '], ['열씸', '열심'], ['깊히', '깊이'], ['높히', '높이'], ['가까히', '가까이'], ['많히', '많이'], ['틈틈 히', '틈틈이'], ['반듯히', '반듯이'], ['뚜렷히', '뚜렷이'], ['또렷히', '또렷이'], ['느긋히', '느긋이'], ['지긋히', '지긋이'], ['따뜻히', '따뜻이'], ['낱낱히', '낱낱이'], ['겹겹히', '겹겹이'], ['샅샅히', '샅샅이'], ['간간히', '간간이'], ['번거로히', '번거로이'],
+  ['꼼꼼이', '꼼꼼히'], ['간단이', '간단히'], ['솔직이', '솔직히'], ['성실이 ', '성실히 '], ['충분이 ', '충분히 '], ['당당이 ', '당당히 '], ['철저이', '철저히'], ['명확이', '명확히'], ['정확이', '정확히'], ['적극적으러', '적극적으로'], ['적극적르로', '적극적으로'],
+  ['있슴니다', '있습니다'], ['낳은 결과', '나은 결과'], ['더 낳은', '더 나은'], ['보다 낳은', '보다 나은'], ['병이 낳', '병이 나'], ['문제를 맞추', '문제를 맞히'], ['정답을 맞추', '정답을 맞히'], ['답을 맞춤', '답을 맞힘'], ['가르켜 줌', '가르쳐 줌'], ['친구를 가르키', '친구를 가르치'], ['친구들을 가르키', '친구들을 가르치'], ['방향을 가르치', '방향을 가리키'],
+  ['로써의', '로서의'], ['학생으로써', '학생으로서'], ['반장으로써', '반장으로서'], ['부장으로써', '부장으로서'], ['일원으로써', '일원으로서'], ['구성원으로써', '구성원으로서'], ['리더로써', '리더로서'], ['회장으로써', '회장으로서'], ['조장으로써', '조장으로서'], ['대표로써', '대표로서'],
+  ['를 통한여', '를 통하여'], ['함께하 는', '함께하는'], ['일으켜킴', '일으킴'], ['부딪혀 봄', '부딪쳐 봄'], ['뒤덮힌', '뒤덮인'], ['뒤덮혀', '뒤덮여'], ['쌓여진', '쌓인'], ['나뉘어진', '나뉜'], ['보여진', '보인'], ['보여짐', '보임'], ['잊혀진', '잊힌'], ['잊혀짐', '잊힘'], ['쓰여진', '쓰인'], ['씌여진', '쓰인'], ['짜여진', '짜인'], ['불리워', '불려'], ['되어짐', '됨'], ['되어진', '된'], ['생각되어지', '생각되'],
+  ['알맞는', '알맞은'], ['걸맞는', '걸맞은'], ['거칠은', '거친'], ['녹슬은', '녹슨'], ['낯설은', '낯선'], ['서투른 ', '서투른 '], ['서툴은', '서툰'], ['내노라', '내로라'], ['내딛었', '내디뎠'], ['내딛음', '내디딤'], ['머물었', '머물렀'], ['서둘었', '서둘렀'], ['치뤘', '치렀'], ['치룸', '치름'], ['치루', '치르'], ['담궜', '담갔'], ['들렸다가', '들렀다가'], ['본따', '본떠'], ['본딴', '본뜬'], ['잇따른', '잇따른'],
+  ['깨닳', '깨달'], ['깨닿', '깨달'], ['꺠닫', '깨닫'], ['열띈', '열띤'], ['띄고 있', '띠고 있'], ['두드려짐', '두드러짐'], ['두들어지', '두드러지'], ['돋보임을 보임', '돋보임'], ['뛰어 남', '뛰어남'], ['뛰어 난', '뛰어난'], ['남 다른', '남다른'], ['남 달리', '남달리'],
+  ['피로회복', '피로 해소'], ['유도심문', '유도신문'], ['삼오제', '삼우제'], ['성대묘사', '성대모사'], ['괴변', '궤변'], ['막연한 사이', '막역한 사이'], ['희노애락', '희로애락'], ['혈혈단신', '혈혈단신'], ['산수갑산', '삼수갑산'], ['동거동락', '동고동락'], ['일사분란', '일사불란'], ['야밤도주', '야반도주'], ['양수겹장', '양수겸장'], ['사사받', '사사하'],
+  ['컨트롤 타워', '컨트롤 타워'], ['까페', '카페'], ['꽁트', '콩트'], ['나레이션', '내레이션'], ['다이나믹', '다이내믹'], ['데뷰', '데뷔'], ['디렉토리', '디렉터리'], ['라이센스', '라이선스'], ['랑데뷰', '랑데부'], ['런닝', '러닝'], ['레크레이션', '레크리에이션'], ['렌트카', '렌터카'], ['로케트', '로켓'], ['리모콘', '리모컨'], ['마니아층', '마니아층'], ['매니아', '마니아'], ['맛사지', '마사지'], ['모짜르트', '모차르트'],
+  ['미스테리', '미스터리'], ['바베큐', '바비큐'], ['밧데리', '배터리'], ['뱃지', '배지'], ['부페', '뷔페'], ['브릿지', '브리지'], ['비지니스', '비즈니스'], ['비스켓', '비스킷'], ['세레모니', '세리머니'], ['센타', '센터'], ['소세지', '소시지'], ['쇼파', '소파'], ['수퍼', '슈퍼'], ['스폰지', '스펀지'], ['스티로폴', '스티로폼'], ['심볼', '심벌'], ['싸이트', '사이트'], ['싸이클', '사이클'], ['쏘스', '소스'], ['아이디얼', '아이디얼'],
+  ['알콜', '알코올'], ['앰블란스', '앰뷸런스'], ['에어콘', '에어컨'], ['엔돌핀', '엔도르핀'], ['오리지날', '오리지널'], ['옵저버', '옵서버'], ['윈도우즈', '윈도'], ['인스턴스', '인스턴스'], ['자켓', '재킷'], ['째즈', '재즈'], ['쥬스', '주스'], ['초콜렛', '초콜릿'], ['카운셀링', '카운슬링'], ['카달로그', '카탈로그'], ['카라멜', '캐러멜'], ['커텐', '커튼'], ['컴플렉스', '콤플렉스'], ['컷팅', '커팅'], ['콘테이너', '컨테이너'], ['콜렉션', '컬렉션'], ['콤마', '콤마'], ['쿠테타', '쿠데타'],
+  ['크리스찬', '크리스천'], ['타이타닉', '타이태닉'], ['탈랜트', '탤런트'], ['텔레비젼', '텔레비전'], ['트랜드', '트렌드'], ['판넬', '패널'], ['팡파레', '팡파르'], ['퍼니쳐', '퍼니처'], ['페스티발', '페스티벌'], ['포탈 사이트', '포털 사이트'], ['포퓰러', '포퓰러'], ['푸드트럭', '푸드 트럭'], ['플래쉬', '플래시'], ['플랭카드', '플래카드'], ['플랜카드', '플래카드'], ['피켓팅', '피케팅'], ['해드폰', '헤드폰'], ['헐리우드', '할리우드'], ['화이팅', '파이팅'], ['후라이팬', '프라이팬'], ['휴매니즘', '휴머니즘'],
+  ['시뮬레이숀', '시뮬레이션'], ['알고리듬', '알고리즘'], ['프로토콜 ', '프로토콜 '], ['컨퍼런스', '콘퍼런스'], ['컨셉트', '콘셉트'], ['컨테스트', '콘테스트'], ['컨소시움', '컨소시엄'], ['커리큘럼', '커리큘럼'], ['캐릭타', '캐릭터'], ['테크놀러지', '테크놀로지'], ['메카니즘', '메커니즘'], ['매커니즘', '메커니즘'], ['매카니즘', '메커니즘'], ['포트폴리어', '포트폴리오'], ['프로포즈', '프러포즈'], ['팜플랫', '팸플릿'], ['심포지움', '심포지엄'], ['스페샬', '스페셜'], ['스태미너', '스태미나'], ['아이덴티디', '아이덴티티'],
+].filter(([a, b]) => a !== b).map(([a, b]) => [new RegExp(a, 'g'), () => b, a]).concat([
   [/컨셉(?!트)/g, () => '콘셉트'],
   [/(?<=^|\s)들어(?=내|남|났)/g, () => '드러'],
   [/(?<=^|\s)구지(?=\s)/g, () => '굳이'],
   [/[았었였했]슴/g, m => m[0] + '음'], [/[있없]슴/g, m => m[0] + '음'],
+  [/(?<![가-힣])(?:두|세|네|여러)번(?=\s|에|의|을|이나|씩|[,.]|$)/g, m => m.replace('번', ' 번')],
+  [/(?<![가-힣])(?:(?:한|두|세|네|몇)(?:명|개|가지|단계|문장|종류|권)|[두세네몇](?:시간|편))(?=[가-힣\s,.])/g, m => m[0] + ' ' + m.slice(1)],
+  [/(?<=[가-힣])(?:하기|되기|보기|찾기|이기|높이기|돕기|알기)위(?=해|한|하여)/g, m => m.replace('위', ' 위')],
+  [/(?<=[가-힣](?:을|를|에|과|와))(?:통해|위해|대해|대한|관한|관해|따라|따른|비해|의해|함께)(?=\s|서|[,.])/g, m => ' ' + m],
+  [/(?<=[가-힣](?:하는|있는|없는|되는|다른|같은))(?:점(?=이|을|에)|데(?=\s|에)|등(?=\s|의|을))/g, m => ' ' + m],
+  [/(?<=[가-힣](?:하는|있는|없는|되는))(?:방법|과정|모습|태도|능력|방안|이유|자세|학생)(?=을|이|에|으|과|의|임|\s)/g, m => ' ' + m],
+  [/(?<=^|\s)(?:이러한|그러한|다양한|새로운|훌륭한|뛰어난|꾸준한|적극적인|창의적인|구체적인|논리적인)(?=[가-힣])/g, m => m + ' '],
+  [/(?<=[가-힣]) (?=(?:에서|에게|으로|까지|부터|처럼|조차|마저|을|를|은|는|의)(?:\s|[,.]))/g, () => '앞말에 붙이기'],
+  [/(?<=[가-힣]) (?=(?:하였음|하였으며|했음|함으로써|됨으로써|시킴|되었음)(?:\s|[,.]))/g, () => '앞말에 붙이기'],
+  [/([가-힣]{2,}(?:을|를|은|는|에서|으로)) \1(?=\s)/g, m => m.split(' ')[0]],
+  [/(?<=[가-힣])(을를|를을|은는|에에|를를)(?=\s)/g, m => '조사 하나만 남기기'],
   [/(?<=^|\s)(?:두|세|네|다섯)번째/g, m => m.replace('번째', ' 번째')],
   [/(?:할|한|된|될|인|하는|있는|없는)것(?=을|이|은|임|의|과|으)/g, m => m.replace('것', ' 것')],
   [/(?:할|될|볼|갈|쓸)때/g, m => m.replace('때', ' 때')],
@@ -444,6 +472,8 @@ const SPELL = [
   [/(?<=\s)수(?:있|없)/g, m => '수 ' + m[1]],
   [/(?<![가-힣])[가-힣]*[할될볼갈쓸알줄올살풀릴길칠을]수\s?(?:있|없)/g, m => m.replace(/수\s?(.)$/, ' 수 $1')],
 ]);
+
+const SPELL_ANY = new RegExp(SPELL.filter(x => x[2]).map(x => x[2]).join('|'));
 
 /* ===== 4. 검사 ===== */
 const jong = c => { const k = c.charCodeAt(0) - 0xac00; return k >= 0 && k < 11172 ? k % 28 : -1; };
@@ -471,11 +501,18 @@ const LIMIT = { '창체': 1500, '세특': 1500, '행특': 900 };
 const COMMON = /^(공통국어|공통수학|공통영어|통합사회|통합과학|한국사|과학탐구실험)[12]$/;
 const EMPTY_OK = /^(?:장기결석|위탁학생|순회교육)으로 (?:특이사항|활동 내용이) 없음\.?$/;
 
+/* 표기 통일: 조사와 어미를 뗀 앞부분만 견줌 */
+const TAIL = /(?:에서는|에서의|에서도|으로서|으로써|으로는|으로의|이라는|에서|에게|으로|로서|로써|까지|부터|처럼|보다|이나|이며|이고|라는|에는|에도|하는|하며|하고|하여|하기|하게|하면|했고|했으며|을|를|이|가|은|는|의|에|로|과|와|도|만|함|한|할|해|임|인|됨|된)$/;
+const stem = w => { const m = w.match(TAIL); return m && w.length - m[0].length > 3 ? w.slice(0, -m[0].length) : w; };
+const VERBAL = /(?:[을를은는의에와]|으로|에서|하고|하며|하여|해|하는|되는|있는|없는|[아어여워려켜쳐져며면고]|한|할|된|될)$/;
 function analyze(recs, cfg) {
+  const off = new Set(cfg.off || []), dupMin = Math.max(10, +cfg.dupMin || 30), regNames = (cfg.names || []).filter(n => n.trim().length > 1);
   const words = cfg.words, allow = new Set(cfg.allow), set = { ...DEFAULT_SET, ...cfg.set };
   const dict = words.flatMap(d => splitWords(d.words).map(w => ({ w, d, re: wordRe(w) }))).sort((a, b) => b.w.length - a.w.length);
+  for (const x of dict) x.two = x.w.replace(/\s+/g, '').slice(0, 2).toLowerCase();
   const all = [];
   const F = (rec, lv, cat, s, e, why, fix = '', ref = '') => {
+    if (off.has(cat)) return null;
     const hit = s == null ? '' : rec.text.slice(s, e);
     if (hit && allow.has(hit.trim())) return null;
     const f = { rec, lv, cat, s, e, hit, why, fix, ref }; all.push(f); return f;
@@ -505,7 +542,8 @@ function analyze(recs, cfg) {
     const BOOK = ' 도서명·저자명이면 그대로 쓸 수 있습니다(p.157).';
 
     // 금지어·유의어
-    for (const { w, d, re } of dict) for (const m of t.matchAll(re)) {
+    const tight = t.replace(/\s+/g, '').toLowerCase(), near = new Set(); for (let i = 0; i < tight.length; i++) near.add(tight.substr(i, 2));   // 글에 있는 첫 두 글자로 후보를 줄임
+    for (const { w, d, re, two } of dict) if (two.length < 2 || near.has(two)) for (const m of t.matchAll(re)) {
       const s = m.index, e = s + m[0].length;
       if (!free(s, e) || DICT_EXC[w]?.test(t.slice(s, s + 12))) continue;
       taken.push([s, e]);
@@ -536,14 +574,15 @@ function analyze(recs, cfg) {
     for (const m of t.matchAll(/(?:^|(?<=\s))(?:\d{1,2}\)|[①-⑳]|[-*•▶■□○●※]\s)/g)) F(r, '주의', '특수문자', m.index, m.index + m[0].length, '문단 구분 기호나 번호는 쓰지 않습니다.', '삭제', '2026 기재요령 p.30');
     for (const m of t.matchAll(/[^\s가-힣ㄱ-ㅣA-Za-z0-9.,'"‘’‛“”„´`′″()\-–~·･ㆍ‧•?!:/%℃°Α-ω\u3040-\u30ff\u3400-\u9fff\u0400-\u04ff①-⑳]+/g)) if (!/^[*•▶■□○●※]$/.test(m[0]) || !/^\s|^$/.test(t[m.index - 1] || '')) F(r, '주의', '특수문자', m.index, m.index + m[0].length, '특수문자는 되도록 쓰지 않습니다.', '우리말로 바꾸거나 삭제', '2026 기재요령 p.30');
 
-    for (const m of t.matchAll(/[가-힣A-Za-z0-9]*(?:\s?[·･ㆍ‧•∙⋅]\s?[가-힣A-Za-z0-9]+)+|[·･ㆍ‧∙⋅]/g)) if (!allow.has('·') && !/^•\s/.test(m[0])) F(r, '주의', '가운뎃점', m.index, m.index + m[0].length, '가운뎃점은 되도록 쓰지 않습니다. 정식 명칭이면 허용하세요.', "쉼표나 '와/과'로 바꾸기", '2026 기재요령 p.30(특수문자)');
+    if (/[·･ㆍ‧•∙⋅]/.test(t)) for (const m of t.matchAll(/[가-힣A-Za-z0-9]*(?:\s?[·･ㆍ‧•∙⋅]\s?[가-힣A-Za-z0-9]+)+|[·･ㆍ‧∙⋅]/g)) if (!allow.has('·') && !/^•\s/.test(m[0])) F(r, '주의', '가운뎃점', m.index, m.index + m[0].length, '가운뎃점은 되도록 쓰지 않습니다. 정식 명칭이면 허용하세요.', "쉼표나 '와/과'로 바꾸기", '2026 기재요령 p.30(특수문자)');
     const curly = [...t.matchAll(/[‘’‛“”„´`′″]/g)].filter(m => !allow.has(m[0])).map(m => [m.index, m.index + 1]);
     if (curly.length) { const f = F(r, '주의', '따옴표', ...curly[0], `한글 프로그램에서 온 따옴표가 ${curly.length}개 있습니다. 엑셀이나 나이스에서 직접 입력한 '로 바꿔 주세요.`, "'"); if (f) f.more = curly; }
 
     // 문장 끝맺음, 긴 문장
     const sen = sentences(t); r.sen = sen;
     const spellHit = [];
-    for (const [re, fx] of SPELL) for (const m of t.matchAll(re)) { spellHit.push([m.index, m.index + m[0].length]); F(r, '주의', '맞춤법', m.index, m.index + m[0].length, '맞춤법이나 띄어쓰기를 확인하세요.', fx(m[0])); }
+    const someLit = SPELL_ANY.test(t);
+    for (const [re, fx, lit] of SPELL) if (!lit || someLit) for (const m of t.matchAll(re)) { spellHit.push([m.index, m.index + m[0].length]); F(r, '주의', '맞춤법', m.index, m.index + m[0].length, '맞춤법이나 띄어쓰기를 확인하세요.', fx(m[0])); }
     for (const [a, b] of sen) {
       let e = b; while (e > a && /[\s'"’”」』》.!?]/.test(t[e - 1])) e--;
       let core = t.slice(a, e); if (core.endsWith(')')) { const o = core.lastIndexOf('('); if (o > 0) core = core.slice(0, o).trimEnd(); }
@@ -556,7 +595,9 @@ function analyze(recs, cfg) {
 
     // 띄어쓰기, 문장부호
     const cut = i => r.joins.includes(i);
-    for (const m of t.matchAll(/(?<=\S)[ \u00a0\t]{2,}(?=\S)/g)) if (!r.joins.some(j => j >= m.index && j <= m.index + m[0].length)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '빈칸이 두 번 이상 들어 있습니다.', '빈칸 하나로');
+    for (const m of t.matchAll(/(?<=\S)[ \u00a0\t\u1680\u2000-\u200b\u202f\u3000]{2,}(?=\S)/g)) if (!r.joins.some(j => j > m.index && j < m.index + m[0].length)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '빈칸이 두 번 이상 들어 있습니다.', '빈칸 하나로');
+    for (const m of t.matchAll(/(?<=^|\n)[ \u00a0\t\u3000]+(?=\S)/g)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '글이나 문단 첫머리에 빈칸이 있습니다.', '빈칸 삭제');
+    for (const m of t.matchAll(/\( +(?=\S)|(?<=\S) +\)/g)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '괄호 안쪽에 빈칸이 있습니다.', '빈칸 삭제');
     // 마침표 뒤가 붙은 곳은 나이스에서 나눈 문단이므로 지적하지 않음
     for (const m of t.matchAll(/[가-힣],(?=[가-힣])/g)) if (!cut(m.index + 2)) F(r, '주의', '띄어쓰기', m.index, m.index + 3, '쉼표 뒤를 띄어 씁니다.', '쉼표 뒤 띄우기');
     for (const m of t.matchAll(/(?<=[가-힣)])\s+[.,](?!\d)/g)) F(r, '주의', '문장부호', m.index, m.index + m[0].length, '문장부호 앞에 빈칸이 있습니다.', '빈칸 삭제');
@@ -572,7 +613,7 @@ function analyze(recs, cfg) {
 
     // 날짜와 임원 재임기간
     const okEnd = r.grade === '3' ? set.grad : set.ye;
-    for (const m of t.matchAll(/(전교|학년|학급)?[^.(]{0,12}?(?:부회장|회장|부반장|반장|부실장|실장)\s?\((\d{4}\.\d{1,2}\.\d{1,2})\.?\s?[-~]\s?(\d{4}\.\d{1,2}\.\d{1,2})\.?\)/g)) {
+    if (/장\s?\(\d/.test(t)) for (const m of t.matchAll(/(전교|학년|학급)?[^.(]{0,12}?(?:부회장|회장|부반장|반장|부실장|실장)\s?\((\d{4}\.\d{1,2}\.\d{1,2})\.?\s?[-~]\s?(\d{4}\.\d{1,2}\.\d{1,2})\.?\)/g)) {
       const s = m.index + m[0].lastIndexOf('('), e = m.index + m[0].length, [, , a, b] = m, REF = '2026 기재요령 p.83';
       if (!/전교|학년|학급/.test(t.slice(Math.max(0, m.index - 12), s))) F(r, '확인', '재임기간', s, e, "'전교', '학년', '학급' 가운데 어떤 임원인지 함께 씁니다.", '', REF);
       const ok = (a === set.t1s && (b === set.t1e || b === okEnd)) || (a === set.t2s && b === okEnd);
@@ -605,17 +646,86 @@ function analyze(recs, cfg) {
   // 같은 글, 같은 문장
   const who = r => (r.cls ? r.cls + ' ' : '') + r.no + '번';
   const names = (l, me) => { const o = l.filter(x => x !== me).map(x => x.cls === me.cls && x.file === me.file ? x.no + '번' : who(x)); return o.slice(0, 8).join(', ') + (o.length > 8 ? ` 외 ${o.length - 8}명` : ''); };
-  const full = new Map(), part = new Map(), same = new Set();
+  const full = new Map(), same = new Set();
   for (const r of recs) {
     const n = r.text.replace(/\s+/g, ' ').trim(); if (n.length < 15 || EMPTY_OK.test(n)) continue;
     const k = r.type + r.item + '|' + n; full.has(k) ? full.get(k).push(r) : full.set(k, [r]);
   }
   for (const l of full.values()) if (l.length > 1) for (const r of l) { same.add(r); F(r, '주의', '같은 글', null, null, `글 전체가 ${names(l, r)}과 같습니다.`, '학생별 특성이 드러나게 고치기', '2026 기재요령 p.82, p.95'); }
-  for (const r of recs) for (const [a, b] of r.sen || []) {
-    const n = r.text.slice(a, b).replace(/\s+/g, ' ').trim(); if (n.length <= 25) continue;
-    const k = r.type + r.item + '|' + n; let m = part.get(k); if (!m) part.set(k, m = new Map()); if (!m.has(r)) m.set(r, [a, b]);
+  const groups = off.has('같은 문장') ? [] : sameSentences();
+  /* 띄어쓰기와 문장부호를 빼고 비교해, 두 명 이상이 dupMin자 넘게 똑같이 쓴 곳을 찾음 */
+  function sameSentences() {
+    const out = [], used = new Set(), bucket = new Map(), put = (k, r) => bucket.has(k) ? bucket.get(k).push(r) : bucket.set(k, [r]);
+    for (const r of recs) if (r.sen && !EMPTY_OK.test(r.text.trim())) put('a|' + r.type + '|' + r.item, r);
+    for (const r of recs) if (r.sen && r.cls && !EMPTY_OK.test(r.text.trim())) put('s|' + r.cls + '|' + r.no, r);   // 한 학생의 여러 항목
+    for (const [key, list] of bucket) {
+      if (list.length < 2) continue;
+      const nodes = [], seen = new Map(), up = []; const root = x => { while (up[x] !== x) x = up[x] = up[up[x]]; return x; };
+      list.forEach(r => r.sen.forEach(([a, b], si) => {
+        const pos = []; let n = ''; for (let i = a; i < b; i++) if (/[가-힣A-Za-z0-9]/.test(r.text[i])) { pos.push(i); n += r.text[i]; }
+        if (n.length < 12) return;
+        const id = nodes.length, hit = new Uint8Array(n.length), K = Math.min(dupMin, n.length); nodes.push({ r, si, pos, n, hit }); up.push(id);
+        for (let i = 0; i + K <= n.length; i++) {
+          const g = K < dupMin ? '=' + n : n.substr(i, K), p = seen.get(g);
+          if (!p) { seen.set(g, [id, i]); continue; }
+          const o = nodes[p[0]]; if (o.r === r) continue;
+          hit.fill(1, i, i + K); o.hit.fill(1, p[1], p[1] + K); up[root(id)] = root(p[0]);
+        }
+      }));
+      const cl = new Map(); nodes.forEach((x, i) => { if (x.hit.includes(1)) { const k = root(i); cl.has(k) ? cl.get(k).push(x) : cl.set(k, [x]); } });
+      for (const g of cl.values()) {
+        const rs = [...new Set(g.map(x => x.r))]; if (rs.length < 2) continue;
+        if (rs.every(r => same.has(r)) && new Set(rs.map(r => r.text)).size === 1) continue;     // 글 전체가 같은 경우는 '같은 글'로 이미 알림
+        const mem = [], crowd = new Set(list.map(r => r.cls + r.no)).size, many = new Set(rs.map(r => r.cls + r.no)).size, common = key[0] === 'a' && many >= 8 && many >= crowd / 2;
+        for (const x of g) {
+          const k = x.r.id + '|' + x.r.item + x.r.term + x.r.no + '|' + x.si; if (used.has(k)) continue; used.add(k);
+          const seg = []; for (let i = 0; i < x.n.length; i++) if (x.hit[i]) { const s = i; while (x.hit[i + 1]) i++; seg.push([x.pos[s], x.pos[i] + 1]); }
+          const whole = x.hit.reduce((a, b) => a + b, 0) >= x.n.length * .9, one = key[0] === 's';
+          const oth = rs.filter(y => y !== x.r), lab = one ? oth.map(y => y.item + (y.term ? ` ${y.term}학기` : '')).join(', ') : names2(oth, x.r);
+          const mk = common ? (rec, lv, cat, s, e, why, fix) => ({ rec, lv, cat, s, e, hit: rec.text.slice(s, e), why, fix, ref: '' }) : F;
+          const f = mk(x.r, '확인', '같은 문장', seg[0][0], seg[0][1], `${lab} 글과 ${whole ? '문장이 같습니다' : '문장 일부가 같습니다'}. 공통 활동 설명이면 괜찮습니다.`, '학생마다 다르게 쓰기');
+          if (f) { if (seg.length > 1) f.more = seg; f.sen = x.r.sen[x.si]; f.whole = whole; mem.push(f); }
+        }
+        if (mem.length) { const id = out.length; mem.forEach(f => f.group = id); out.push({ list: mem, one: key[0] === 's', common }); }
+      }
+    }
+    return out;
   }
-  for (const m of part.values()) if (m.size > 2) for (const [r, [a, b]] of m) if (!same.has(r)) F(r, '확인', '같은 문장', a, b, `${m.size}명이 같은 문장을 씁니다(${names([...m.keys()], r)}). 공통 활동 설명이면 괜찮습니다.`);
+  function names2(l, me) { const o = [...new Set(l.map(x => (x.cls === me.cls ? '' : x.cls + ' ') + x.no + '번'))]; return o.slice(0, 8).join(', ') + (o.length > 8 ? ` 외 ${o.length - 8}명` : ''); }
+  const variants = off.has('표기 통일') ? [] : unify();
+  /* 같은 말을 붙여 쓰기도 하고 띄어 쓰기도 한 곳: 등록한 이름, 없으면 더 많이 쓴 쪽으로 */
+  function unify() {
+    const flatK = x => x.replace(/[\s·ㆍ・‧]/g, ''), use = new Map(), took = new Map(), out = [];
+    const add = (k, form, r, s, e) => { if (!use.has(k)) use.set(k, new Map()); const m = use.get(k); m.has(form) ? m.get(form).push([r, s, e]) : m.set(form, [[r, s, e]]); };
+    const free = (r, s, e) => !(took.get(r) || []).some(([a, b]) => s < b && a < e), take = (r, s, e) => took.has(r) ? took.get(r).push([s, e]) : took.set(r, [[s, e]]);
+    const reg = new Map(regNames.map(n => [flatK(n), n.trim()]));
+    for (const k of [...reg.keys()].sort((a, b) => b.length - a.length)) {
+      const re = new RegExp('(?<![가-힣A-Za-z0-9])' + [...k].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s·ㆍ・‧]*'), 'g');
+      for (const r of recs) for (const m of r.text.matchAll(re)) if (free(r, m.index, m.index + m[0].length)) { take(r, m.index, m.index + m[0].length); add(k, m[0], r, m.index, m.index + m[0].length); }
+    }
+    const tok = recs.map(r => [...r.text.matchAll(/[가-힣A-Za-z0-9]+/g)].map(m => [m.index, m[0], m[0].length < 2 || VERBAL.test(m[0]), stem(m[0])]));
+    const solo = new Set(); for (const l of tok) for (const [, , , k] of l) if (k.length > 3 && /^[가-힣]+$/.test(k)) solo.add(k);
+    const head = new Set([...solo].map(k => k.slice(0, 4)));
+    for (const n of [4, 3, 2, 1]) recs.forEach((r, ri) => {
+      const l = tok[ri];
+      for (let i = 0; i + n <= l.length; i++) {
+        if (n > 1) { let bad = false; for (let x = i; x < i + n - 1; x++) if (l[x][2]) { bad = true; break; } if (bad) continue; }
+        const end = l[i + n - 1], part = n > 1 ? l.slice(i, i + n) : [l[i]]; if (n > 1 && part.some((p, x) => x && r.text.slice(part[x - 1][0] + part[x - 1][1].length, p[0]) !== ' ')) continue;
+        const j = n > 1 ? part.map(p => p[1]).join('') : end[1]; if (j.length < 4 || !head.has(j.slice(0, 4))) continue;
+        const k = n > 1 ? stem(j) : end[3]; if (!solo.has(k) || reg.has(k)) continue;
+        const cut = j.length - k.length; if (cut >= end[1].length) continue;
+        const s = part[0][0], e = end[0] + end[1].length - cut; if (!free(r, s, e)) continue;
+        if (n > 1) take(r, s, e); add(k, r.text.slice(s, e), r, s, e);
+      }
+    });
+    for (const [k, m] of use) {
+      const want = reg.get(k), forms = [...m].sort((a, b) => b[1].length - a[1].length || b[0].length - a[0].length); if (!want && forms.length < 2) continue;
+      const pick = want || forms[0][0], cnt = forms.map(([f, l]) => `'${f}' ${l.length}번`).join(', '); let hit = 0;
+      for (const [f, l] of forms) if (f !== pick) for (const [r, s, e] of l) if (F(r, '주의', '표기 통일', s, e, want ? `등록한 이름은 '${want}'입니다.` : `같은 말의 띄어쓰기가 서로 다릅니다(${cnt}).`, pick)) hit++;
+      if (hit) out.push({ key: k, pick, reg: !!want, forms: forms.map(([f, l]) => [f, l.length]) });
+    }
+    return out.sort((a, b) => b.forms.reduce((x, y) => x + y[1], 0) - a.forms.reduce((x, y) => x + y[1], 0));
+  }
   // 입력되지 않은 과목
   const missing = [], roster = new Map(), subj = new Map();
   for (const r of recs) {
@@ -628,7 +738,7 @@ function analyze(recs, cfg) {
   }
   const rank = { '위반': 0, '주의': 1, '확인': 2 };
   all.sort((a, b) => rank[a.lv] - rank[b.lv] || (a.s ?? -1) - (b.s ?? -1));
-  return { findings: all, missing };
+  return { findings: all, missing, groups, variants };
 }
 
 /* ===== 5. 엑셀 만들기 ===== */
@@ -663,7 +773,7 @@ function writeXlsx(sheets) {
   for (const x of list) { out.set(x, p); p += x.length; }
   return out;
 }
-function report({ findings, missing }, recs) {
+function report({ findings, missing, groups = [], variants = [] }, recs) {
   const ctx = f => f.s == null ? '' : (f.s > 15 ? '…' : '') + f.rec.text.slice(Math.max(0, f.s - 15), f.e + 15) + (f.e + 15 < f.rec.text.length ? '…' : '');
   const a = [['반', '번호', '종류', '항목', '학기', '단계', '분류', '문제 표현', '앞뒤 문맥', '이유', '대체 표현·고칠 방향', '근거', '처리', '파일']];
   const ord = [...findings].sort((x, y) => x.rec.cls.localeCompare(y.rec.cls, 'ko', { numeric: true }) || x.rec.no - y.rec.no);
@@ -672,7 +782,9 @@ function report({ findings, missing }, recs) {
   const g = new Map(); for (const f of findings) { const k = [f.lv, f.cat, f.hit.length > 40 ? '' : f.hit, f.fix].join('\u0001'); g.set(k, (g.get(k) || 0) + 1); }
   const b = [['단계', '분류', '문제 표현', '대체 표현·고칠 방향', '횟수'], ...[...g].sort((x, y) => y[1] - x[1]).map(([k, n]) => [...k.split('\u0001'), n])];
   const c = [['반', '번호', '종류', '항목', '학기', '바이트', '최대 바이트', '남은 바이트'], ...recs.map(r => [r.cls, +r.no, r.type, r.item, r.term, r.bytes, LIMIT[r.type], LIMIT[r.type] - r.bytes])];
-  return writeXlsx([{ name: '검토 결과', rows: a, widths: [11, 6, 7, 18, 6, 7, 11, 20, 42, 46, 26, 24, 10, 16] }, { name: '표현별 합계', rows: b, widths: [8, 12, 30, 34, 8] }, { name: '글자 수', rows: c, widths: [11, 6, 7, 22, 6, 9, 11, 11] }]);
+  const d = [['묶음', '반', '번호', '항목', '학기', '구분', '같은 부분', '공통 활동으로 보임'], ...groups.flatMap((g, i) => g.list.map(f => [i + 1, f.rec.cls, +f.rec.no, f.rec.item, f.rec.term, f.whole ? '문장 전체' : '문장 일부', (f.more || [[f.s, f.e]]).map(([s, e]) => f.rec.text.slice(s, e)).join(' … '), g.common ? '예' : '']))];
+  const v = [['맞출 표기', '정한 기준', '글에 쓰인 표기'], ...variants.map(x => [x.pick, x.reg ? '등록한 이름' : '더 많이 쓴 표기', x.forms.map(([f, n]) => `${f} (${n}번)`).join(', ')])];
+  return writeXlsx([{ name: '검토 결과', rows: a, widths: [11, 6, 7, 18, 6, 7, 11, 20, 42, 46, 26, 24, 10, 16] }, { name: '표현별 합계', rows: b, widths: [8, 12, 30, 34, 8] }, { name: '글자 수', rows: c, widths: [11, 6, 7, 22, 6, 9, 11, 11] }, { name: '같은 문장', rows: d, widths: [7, 11, 6, 20, 6, 11, 80, 18] }, { name: '표기 통일', rows: v, widths: [24, 18, 60] }]);
 }
 return { clubOf, readBook, parseBook, analyze, report, writeXlsx, bytes, sentences, splitWords, DEFAULT_WORDS, DEFAULT_ALLOW, DEFAULT_SET, LIMIT };
 })();

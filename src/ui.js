@@ -5,28 +5,35 @@ const KEY = 'saenggibu-review-2026', LV = ['위반', '주의', '확인'];
 const DESC = { '위반': '기재요령에서 금지한 내용', '주의': '고치는 것을 권하는 표현', '확인': '문맥을 보고 판단할 내용' };
 const I = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
+  dup: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2M11 12.5h6M11 15.5h4"/>', tag: '<path d="M4 5h8l8 8-7 7-9-9z"/><circle cx="8.5" cy="9" r="1"/>', book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   sum: '<path d="M4 5l1.5 1.5L8 4M4 12l1.5 1.5L8 11M4 19l1.5 1.5L8 18M12 5.5h8M12 12.5h8M12 19.5h8"/>', send: '<path d="M20 4L10 14M20 4l-6 17-4-7-7-4z"/>',
   doc: '<rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 9h8M8 13h8M8 17h4"/>', area: '<rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/>',
   word: '<path d="M4 6h16M4 12h16M4 18h9"/><circle cx="18" cy="18" r="2"/>', edit: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/>', file: '<path d="M12 16V5M8 9l4-4 4 4"/><path d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/>',
   '위반': '<circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/>', '주의': '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>', '확인': '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
 };
-const VIEWS = { sum: ['sum', '종합해서 보기'], list: ['doc', '문안으로 보기'], area: ['area', '영역별로 모아 보기'], word: ['word', '표현별로 모아 보기'], words: ['edit', '단어 관리'], send: ['send', '보내기 설정'], dates: ['cal', '날짜 설정'], files: ['file', '파일과 사용법'] };
+const VIEWS = { sum: ['sum', '종합해서 보기'], list: ['doc', '문안으로 보기'], area: ['area', '영역별로 모아 보기'], word: ['word', '표현별로 모아 보기'], dup: ['dup', '같은 문장 찾기'], words: ['edit', '단어 관리'], send: ['send', '보내기 설정'], names: ['tag', '활동 명칭'], rules: ['book', '검사 기준'], set: ['gear', '검사 설정'], files: ['file', '파일과 사용법'] };
 
 /* ---- 저장되는 설정(단어와 날짜만) ---- */
 const SHEET = '';
 const okSheet = u => /^https:\/\/docs\.google\.com\/spreadsheets\/\S+$/.test(u), okHook = u => /^https:\/\/script\.google\.com\/(?:a\/)?macros\/\S+\/exec$/.test(u);
-const DATA = ['sum', 'list', 'area', 'word'];
-const fresh = () => ({ sheet: SHEET, hook: '', mode: 'msg', words: Core.DEFAULT_WORDS.map(w => ({ ...w })), allow: [...Core.DEFAULT_ALLOW], set: { ...Core.DEFAULT_SET } });
+const DATA = ['sum', 'list', 'area', 'word', 'dup'];
+const TOP = ['names', 'rules', 'set'];   // 위쪽 메뉴에 두는 화면
+const CATS = [['기재 불가', '위반', '상호명, 기관명, 대학명, 학교명처럼 쓸 수 없는 말', 'p.18~19'], ['글자 수', '위반', '창체와 과세특 1500바이트, 행발 900바이트 초과. 공통과목 1과 2는 합산', 'p.208'],
+  ['맞춤법', '주의', '자주 틀리는 표현과 띄어쓰기, 조사 겹침', '한글 맞춤법'], ['표기 통일', '주의', "'자기주도학습'과 '자기 주도 학습'처럼 띄어쓰기가 서로 다른 말", ''], ['띄어쓰기', '주의', '두 번 띄어 쓴 곳, 쉼표 뒤, 문단 첫머리와 괄호 안쪽의 빈칸', ''], ['문장부호', '주의', '마침표 빠짐, 겹친 부호, 짝이 안 맞는 따옴표와 괄호', ''], ['끝맺음', '주의', "'~함, ~임'처럼 명사형으로 끝나지 않은 문장", 'p.30'],
+  ['유의어', '주의', '다른 말로 바꾸는 것을 권하는 말', '유의어 예시 자료'], ['영문', '주의', '한글로 풀어 쓸 영문', 'p.28'], ['외국 문자', '주의', '한자, 일본어 등', 'p.28'], ['특수문자', '주의', '문단 번호와 기호', 'p.30'], ['가운뎃점', '주의', '가운뎃점', 'p.30'], ['따옴표', '주의', '한글 프로그램에서 온 둥근 따옴표', ''], ['같은 글', '주의', '글 전체가 다른 학생과 같음', 'p.82, p.95'],
+  ['같은 문장', '확인', '두 명 이상이 똑같이 쓴 문장이나 긴 구절', ''], ['짧은 글', '확인', '200바이트가 안 되는 글', ''], ['긴 문장', '확인', '150자를 넘는 문장', ''], ['빈칸', '확인', '내용이나 희망분야가 비어 있음', ''], ['날짜', '확인', '없는 날짜, 학년도 밖의 날짜', ''], ['재임기간', '확인', '임원 재임기간과 학기 날짜', 'p.83'], ['항목 이름', '확인', '3학년의 자율활동 이름', 'p.83'],
+  ['학교 노출', '확인', '지역이나 학교를 짐작할 수 있는 말', 'p.19'], ['대회·수상', '확인', '대회 참가와 수상 사실', 'p.18~19, p.61'], ['시험·자격', '확인', '모의고사, 자격증', 'p.18~19, p.66'], ['논문·출판·특허', '확인', '논문, 출간, 특허', 'p.18~19, p.82'], ['해외 활동', '확인', '해외 봉사와 연수', 'p.18~19'], ['부모·친인척', '확인', '부모나 친인척의 직업', 'p.18~19'], ['기관·강사', '확인', '구체적인 기관과 강사 이름', 'p.18~19']];
+const fresh = () => ({ sheet: SHEET, hook: '', mode: 'msg', off: [], names: [], dupMin: 30, words: Core.DEFAULT_WORDS.map(w => ({ ...w })), allow: [...Core.DEFAULT_ALLOW], set: { ...Core.DEFAULT_SET } });
 let cfg = fresh();
 const okCfg = c => c && Array.isArray(c.words) && c.words.every(w => w && typeof w.words === 'string' && LV.includes(w.lv)) && Array.isArray(c.allow) && c.allow.every(a => typeof a === 'string');
-const clean = c => ({ sheet: okSheet(c.sheet) ? c.sheet : SHEET, hook: okHook(c.hook) ? c.hook : '', mode: c.mode === 'sheet' ? 'sheet' : 'msg', words: c.words.map(w => ({ lv: w.lv, words: w.words, fix: String(w.fix || ''), why: String(w.why || ''), ref: String(w.ref || '') })), allow: [...new Set(c.allow)], set: { ...Core.DEFAULT_SET, ...Object.fromEntries(Object.entries(c.set || {}).filter(([k, v]) => k in Core.DEFAULT_SET && typeof v === 'string')) } });
+const clean = c => ({ sheet: okSheet(c.sheet) ? c.sheet : SHEET, hook: okHook(c.hook) ? c.hook : '', mode: c.mode === 'sheet' ? 'sheet' : 'msg', off: (Array.isArray(c.off) ? c.off : []).filter(x => CATS.some(k => k[0] === x)), names: (Array.isArray(c.names) ? c.names : []).filter(x => typeof x === 'string'), dupMin: Math.min(100, Math.max(15, +c.dupMin || 30)), words: c.words.map(w => ({ lv: w.lv, words: w.words, fix: String(w.fix || ''), why: String(w.why || ''), ref: String(w.ref || '') })), allow: [...new Set(c.allow)], set: { ...Core.DEFAULT_SET, ...Object.fromEntries(Object.entries(c.set || {}).filter(([k, v]) => k in Core.DEFAULT_SET && typeof v === 'string')) } });
 try { const c = JSON.parse(localStorage.getItem(KEY)); if (okCfg(c)) cfg = clean(c); } catch { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { } };
 // 주소 끝의 #sheet=시트ID 로 열면 그 시트를 기억함 (공개된 코드에 시트 주소를 적지 않으려고)
 { const m = location.hash.match(/^#sheet=([\w-]{20,})$/); if (m) { cfg.sheet = `https://docs.google.com/spreadsheets/d/${m[1]}/edit`; save(); try { history.replaceState(null, '', location.pathname + location.search); } catch { } } }
 
 /* ---- 상태 ---- */
-let books = [], recs = [], res = { findings: [], missing: [] }, byRec = new Map(), view = 'files', shown = 20, groups = [], areas = [];
+let books = [], recs = [], res = { findings: [], missing: [], groups: [], variants: [] }, byRec = new Map(), view = 'files', shown = 20, groups = [], areas = [];
 const opened = new Set();
 const done = new Map(), keep = new Set();           // 처리 표시: 창을 닫으면 사라짐
 const flt = { cls: null, no: '', item: '', cat: '', lv: new Set(LV), state: 'todo', q: '', kind: 'fix' };
@@ -79,7 +86,7 @@ async function addFiles(files) {
 function setCls(b, v) { b.cls = v; for (const r of b.recs) { r.cls = v; const g = v.match(/^([1-3])학년/); if (g) r.grade = g[1]; } }
 function run() {
   recs = books.flatMap(b => b.recs);
-  res = recs.length ? Core.analyze(recs, cfg) : { findings: [], missing: [] };
+  res = recs.length ? Core.analyze(recs, cfg) : { findings: [], missing: [], groups: [], variants: [] };
   byRec = new Map(recs.map(r => [r, []])); const nth = new Map();
   for (const f of res.findings) {
     const k = [f.rec.id, f.cat, f.hit, f.hit ? '' : f.why].join('\u0001'), n = nth.get(k) || 0; nth.set(k, n + 1);
@@ -103,15 +110,15 @@ const refilter = () => { shown = 20; keep.clear(); draw(); };
 function draw() {
   const has = recs.length > 0, data = DATA.includes(view);
   document.body.classList.toggle('empty', !has);
-  $('#nav').innerHTML = Object.entries(VIEWS).map(([k, [i, l]]) => `<button data-view="${k}" ${k === view ? 'aria-current="page"' : ''} ${!has && k !== 'files' ? 'disabled' : ''}>${I(ICON[i])}<span>${l}</span></button>`).join('');
+  $('#nav').innerHTML = Object.entries(VIEWS).filter(([k]) => !TOP.includes(k)).map(([k, [i, l]]) => `<button data-view="${k}" ${k === view ? 'aria-current="page"' : ''} ${!has && k !== 'files' ? 'disabled' : ''}>${I(ICON[i])}<span>${l}</span></button>`).join('');
   $('#side2').hidden = !(has && data); $('#overview').hidden = !(has && data); $('#bar').hidden = !(has && data);
-  $('#search').hidden = $('#xlsx').hidden = !has;
+  $('#search').hidden = !has; $$('#tools button').forEach(b => { b.disabled = !has && !['rules', 'set', 'names'].includes(b.dataset.view); b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); $('#print').hidden = !!window.claude?.use;
   $('#alerts').innerHTML = books.flatMap(b => b.warn.map(w => `<p class="note"><b>개인정보 확인</b> ${esc(b.name)}: ${esc(w)}</p>`)).join('')
     + (has && data && books.some(b => !b.cls) ? `<p class="note"><b>반 확인</b> ${esc(books.filter(b => !b.cls).map(b => b.name).join(', '))}에 반이 적혀 있지 않습니다. <button class="text" data-view="files">반 적기</button></p>` : '');
   for (const k of Object.keys(VIEWS)) $('#v-' + k).hidden = k !== view;
   if (has && data) chrome();
   $('#kinds').hidden = view !== 'sum'; $('#sendAll').disabled = !recs.length;
-  ({ sum: drawSum, send: drawSend, list: drawList, area: drawArea, word: drawWord, words: drawWords, dates: drawDates, files: drawFiles })[view]();
+  ({ sum: drawSum, send: drawSend, list: drawList, area: drawArea, word: drawWord, words: drawWords, dup: drawDup, names: drawNames, rules: drawRules, set: drawSet, files: drawFiles })[view]();
 }
 function chrome() {
   // 번호판
@@ -221,7 +228,7 @@ async function pushSheet(btn) {
 
 /* ---- 종합: 영역, 동아리, 과목별로 몇 번 어느 부분 ---- */
 const KIND = { fix: '고칠 것 모두', spell: '맞춤법', punct: '문장부호', need: '수정 필요', all: '확인할 것까지' };
-const kindOf = f => f.lv === '확인' ? 'check' : ['맞춤법', '띄어쓰기'].includes(f.cat) ? 'spell' : ['문장부호', '따옴표', '가운뎃점'].includes(f.cat) ? 'punct' : 'need';
+const kindOf = f => f.lv === '확인' ? 'check' : ['맞춤법', '띄어쓰기', '표기 통일'].includes(f.cat) ? 'spell' : ['문장부호', '따옴표', '가운뎃점'].includes(f.cat) ? 'punct' : 'need';
 const KNAME = { spell: '맞춤법', punct: '문장부호', need: '수정 필요', check: '확인' };
 const kindOk = f => { const k = kindOf(f); return flt.kind === 'all' || flt.lv.size === 1 && flt.lv.has('확인') || (flt.kind === 'fix' ? k !== 'check' : k === flt.kind); };
 const visible = () => res.findings.filter(f => fOk(f) && stateOk(f) && (view !== 'sum' || kindOk(f)));
@@ -242,7 +249,7 @@ function drawArea() {
     return `<section class="card area"><header><h3>${esc(k)}</h3><strong>${l.length}</strong><p class="lvs">${LV.filter(x => n.get(x)).map(x => `<b class="lv ${x}">${x} ${n.get(x)}</b>`).join('')}</p><button data-toggle="${i}" aria-expanded="${on}">${on ? '원문 접기' : '원문 펼치기'}</button><button class="pri" data-areamsg="${i}">보내기</button></header><p class="chips">${rs.map(([r, x]) => `<button data-open="${i}" data-jump="${recs.indexOf(r)}" title="지적 ${x.length}개">${r.no}</button>`).join('')}</p>${on ? `<div class="docs">${rs.map(x => card(x[0])).join('')}</div>` : ''}</section>`;
   }).join('') || '<div class="card none"><h3>조건에 맞는 영역이 없습니다</h3></div>');
 }
-const LONG = [[/^\d+바이트.*/, '글자 수를 확인하세요.'], [/^글 전체가.*/, '글 전체가 다른 학생과 같습니다.'], [/^\d+명이 같은.*/, '여러 명이 같은 문장을 씁니다.'], [/^한 문장이 \d+자.*/, '한 문장이 150자를 넘습니다.']];
+const LONG = [[/^\d+바이트.*/, '글자 수를 확인하세요.'], [/^글 전체가.*/, '글 전체가 다른 학생과 같습니다.'], [/^.* 글과 문장.*/, '다른 글과 같은 문장이 있습니다.'], [/^한 문장이 \d+자.*/, '한 문장이 150자를 넘습니다.']];
 function drawWord() {
   const g = new Map();
   for (const f of res.findings) if (fOk(f) && stateOk(f)) { const h = canAllow(f) ? f.hit.trim() : '', k = [f.lv, f.cat, h, f.fix].join('\u0001'); g.has(k) ? g.get(k).l.push(f) : g.set(k, { f, h, l: [f] }); }
@@ -268,9 +275,51 @@ function drawSend() {
   <label class="url"><span>자동 입력 주소 <small class="dim">선택. 앱스 스크립트 웹 앱 주소(/exec로 끝남)</small></span><input id="hookIn" value="${esc(cfg.hook)}" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false"></label><p class="dim">비워 두면 복사한 뒤 시트에 붙여 넣습니다. 주소를 넣으면 버튼 한 번으로 들어갑니다.${window.claude?.use ? ' 자동 입력은 내려받은 프로그램 파일에서만 됩니다.' : ''}</p></section>`;
 }
 const SETL = { t1s: '1학기 시작일', t1e: '1학기 종료일', t2s: '2학기 시작일', ye: '학년말(1, 2학년)', grad: '졸업일(3학년)' };
-function drawDates() {
-  $('#v-dates').innerHTML = `<section class="card pad"><h2>임원 재임기간 기준</h2><p class="dim">재임기간이 이 날짜와 다르면 '확인'으로 표시합니다. 연수 자료에 3학년 졸업일이 2027.01.05.와 2027.01.06.로 다르게 적혀 있어 비워 두었습니다.</p><div class="dates">${Object.entries(SETL).map(([k, l]) => `<label>${l}<input data-set="${k}" value="${esc(cfg.set[k])}" placeholder="2027.01.05"></label>`).join('')}</div></section>`;
+function drawSet() {
+  $('#v-set').innerHTML = `<section class="card pad"><header class="vh"><h2>검사할 내용</h2><button data-act="allon" ${cfg.off.length ? '' : 'disabled'}>모두 켜기</button></header><p class="dim">필요 없는 검사는 끄세요. 바로 다시 검사하고 이 컴퓨터에 저장합니다.</p>
+  <div class="checks">${CATS.map(([k, lv, d]) => `<label><input type="checkbox" data-off="${esc(k)}" ${cfg.off.includes(k) ? '' : 'checked'}><span><b>${esc(k)}</b><small>${esc(d)}</small></span></label>`).join('')}</div></section>
+  <section class="card pad"><h2>같은 문장 기준</h2><p class="dim">문장 전체가 같으면 길이가 짧아도 찾습니다. 일부만 같을 때는 아래 글자 수 이상 이어서 같아야 찾습니다. 띄어쓰기와 문장부호는 빼고 셉니다.</p><div class="dates"><label>이어서 같은 글자 수<input id="dupMin" type="number" min="15" max="100" value="${cfg.dupMin}"></label></div></section>
+  <section class="card pad"><h2>임원 재임기간 기준</h2><p class="dim">재임기간이 이 날짜와 다르면 '확인'으로 표시합니다. 연수 자료에 3학년 졸업일이 2027.01.05.와 2027.01.06.로 다르게 적혀 있어 비워 두었습니다.</p><div class="dates">${Object.entries(SETL).map(([k, l]) => `<label>${l}<input data-set="${k}" value="${esc(cfg.set[k])}" placeholder="2027.01.05"></label>`).join('')}</div></section>`;
 }
+function drawRules() {
+  $('#v-rules').innerHTML = `<section class="card pad"><h2>검사 기준</h2><p class="dim">쪽수는 2026 학교생활기록부 기재요령(고등학교)입니다. 끄고 켜기는 [검사 설정], 금지어 목록은 [단어 관리]에서 합니다.</p><div class="scroll"><table><thead><tr><th>단계</th><th>검사</th><th>찾는 내용</th><th>근거</th></tr></thead><tbody>${CATS.map(([k, lv, d, p]) => `<tr><td><b class="lv ${lv}">${lv}</b></td><td class="nw"><b>${esc(k)}</b>${cfg.off.includes(k) ? ' <span class="dim">꺼짐</span>' : ''}</td><td>${esc(d)}</td><td class="dim nw">${esc(p)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="card pad"><h2>찾지 못하는 것</h2><p>과장이나 허위 여부, 활동의 단순 나열, 글 속 학생 이름은 찾지 못합니다. 맞춤법은 자주 틀리는 표현을 목록으로 찾는 방식이라 모든 오류를 잡지는 못합니다. 문안의 [본문 복사]로 한글 프로그램 맞춤법 검사를 하거나 [AI 정밀 검토용 복사]를 함께 써 주세요.</p></section>`;
+}
+function drawNames() {
+  const v = res.variants;
+  $('#v-names').innerHTML = `<section class="card pad"><h2>활동 명칭 등록</h2><p class="dim">행사나 프로그램 이름을 정확한 표기로 한 줄에 하나씩 적으세요. 띄어쓰기나 가운뎃점이 다르게 쓰인 곳을 찾아 줍니다. 이 컴퓨터에 저장합니다.</p><textarea id="names" rows="6" placeholder="자기 주도 학습&#10;진로 탐색 캠프" aria-label="활동 명칭">${esc(cfg.names.join('\n'))}</textarea></section>
+  <section class="card pad"><h2>글에서 표기가 서로 다른 말</h2><p class="dim">넣은 파일에서 붙여 쓰기도 하고 띄어 쓰기도 한 말입니다. 따로 정하지 않으면 더 많이 쓴 쪽에 맞추라고 알려 줍니다. 다른 쪽이 맞으면 눌러서 바꾸세요.</p>${v.length ? `<div class="scroll"><table><thead><tr><th>쓰인 표기 (눌러서 고르기)</th><th>맞출 표기</th></tr></thead><tbody>${v.map(x => `<tr><td class="forms">${x.forms.map(([f, n]) => `<button data-pick="${esc(f)}" aria-pressed="${f === x.pick}">${esc(f)} <b>${n}</b></button>`).join('')}</td><td class="nw"><b class="fixc">${esc(x.pick)}</b> <span class="dim">${x.reg ? '등록함' : '많이 쓴 쪽'}</span></td></tr>`).join('')}</tbody></table></div>` : `<p>${recs.length ? '표기가 서로 다른 말이 없습니다.' : '파일을 넣으면 여기에 나옵니다.'}</p>`}</section>`;
+}
+/* ---- 같은 문장: 누구와 누구의 어느 문장이 같은지 나란히 ---- */
+function drawDup() {
+  const live = g => g.list.some(f => inScope(f.rec) && (g.common || flt.lv.has('확인') && stateOk(f)));
+  const l = res.groups.map((g, i) => [g, i]).filter(([g]) => live(g)), who = f => (f.rec.cls === flt.cls ? '' : f.rec.cls + ' ') + f.rec.no + '번';
+  $('#count').textContent = `같은 문장 ${l.filter(x => !x[0].common).length}묶음`;
+  const text = f => { const [a, b] = f.sen; let o = '', p = a; for (const [s, e] of f.more || [[f.s, f.e]]) { o += esc(f.rec.text.slice(p, s)) + `<mark class="확인">${esc(f.rec.text.slice(s, e))}</mark>`; p = e; } return o + esc(f.rec.text.slice(p, b)); };
+  const btn = f => `<button class="no" data-orig="${recs.indexOf(f.rec)}" title="원문 보기">${esc(who(f))}</button>`;
+  const box = ([g, i]) => {
+    const same = new Set(g.list.map(f => f.rec.text.slice(...f.sen).replace(/[\s.,'"]/g, ''))).size === 1, items = [...new Set(g.list.map(f => groupName(f.rec)))], n = new Set(g.list.map(f => f.rec)).size;
+    return `<section class="card sum"><header><h3>${esc(items.slice(0, 3).join(', '))}</h3><span class="dim">${g.one ? '한 학생의 글 ' + n + '개' : n + '명'}, ${same ? '문장이 같음' : '일부가 같음'}</span>${g.common ? '' : `<button class="pri" data-dupmsg="${i}">보내기</button>`}</header>${same ? `<p class="same">${text(g.list[0])}</p><p class="whos">${g.list.map(btn).join('')}</p>` : `<ul class="pairs">${g.list.map(f => `<li>${btn(f)}<p>${text(f)}</p></li>`).join('')}</ul>`}</section>`;
+  };
+  const a = l.filter(x => !x[0].common), c = l.filter(x => x[0].common);
+  $('#v-dup').innerHTML = `<p class="note calm">같은 부분에 색을 칠했습니다. 번호를 누르면 그 학생의 원문이 열립니다.</p>` + (a.map(box).join('') || '<div class="card none"><h3>같은 문장이 없습니다</h3></div>') + (c.length ? `<h2 class="sep">공통 활동 설명으로 보이는 문장</h2><p class="dim sepd">반의 절반 이상이 함께 쓴 문장입니다. 지적 수에는 넣지 않았습니다.</p>${c.map(box).join('')}` : '');
+}
+/* ---- AI 정밀 검토용 복사 ---- */
+const PROMPT = `너는 2026학년도 고등학교 학교생활기록부 문장을 검토하는 국어 교사다. 아래 글을 읽고 다음만 찾아 표로 정리해 줘.
+1. 맞춤법, 띄어쓰기, 문장부호 오류
+2. 문맥이 어색하거나 주어와 서술어가 맞지 않는 문장
+3. 같은 말의 표기가 서로 다른 곳
+4. 여러 학생에게 거의 같은 내용으로 쓰인 문장
+5. 대학명, 기관명, 상호명, 강사명, 교외 대회와 수상, 부모 정보처럼 쓸 수 없는 내용
+표의 열은 번호, 고칠 부분(원문 그대로), 고친 글, 이유로 해 줘. 문장은 '~함, ~임'처럼 명사형으로 끝내는 것이 원칙이다. 없는 내용을 지어내지 말고, 문제가 없는 번호는 적지 마.`;
+let aiGroups = [];
+function openAi() {
+  const m = new Map(); for (const r of recs) if (r.cls === flt.cls && r.text.trim()) { const k = itemName(r); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); }
+  aiGroups = [...m].map(([k, l]) => [k, l.sort((a, b) => a.no - b.no)]);
+  $('#aiSel').innerHTML = aiGroups.map(([k, l], i) => `<option value="${i}" ${k === flt.item ? 'selected' : ''}>${esc(k)} (${l.length}명)</option>`).join('');
+  $('#aiMsg').textContent = ''; aiText(); $('#ai').showModal();
+}
+const aiText = () => { const [k, l] = aiGroups[+$('#aiSel').value] || ['', []]; $('#aiText').value = `${PROMPT}\n\n[${k}]\n` + l.map(r => `\n${r.no}번\n${r.text}`).join('\n'); $('#aiLen').textContent = `${$('#aiText').value.length.toLocaleString()}자`; };
 function drawFiles() {
   $('#files').innerHTML = books.map((b, i) => {
     const n = new Set(b.recs.map(r => r.cls + r.no)).size, multi = new Set(b.recs.map(r => r.cls)).size > 1;
@@ -288,6 +337,14 @@ document.addEventListener('click', async ev => {
   else if (d.open) { const k = areas[+d.open][0]; opened.add(k); view = 'area'; draw(); keepTab(); const i = areas.findIndex(a => a[0] === k); (d.jump && $(`#v-area [data-r="${d.jump}"]`) || $(`[data-toggle="${i}"]`)?.closest('section'))?.scrollIntoView({ block: 'start' }); }
   else if (d.areamsg) openSend(areas[+d.areamsg][1].flatMap(x => x[1]));
   else if (d.wordmsg) openSend(groups[+d.wordmsg].l);
+  else if (d.dupmsg) openSend(res.groups[+d.dupmsg].list.filter(f => f.rec.cls === flt.cls));
+  else if (d.orig) { const r = recs[+d.orig]; Object.assign(flt, { cls: r.cls, no: '', item: '', cat: '', q: '', state: 'todo', lv: new Set(LV) }); opened.add(groupName(r)); view = 'area'; draw(); keepTab(); if (!$(`#v-area [data-r="${d.orig}"]`)) { flt.no = r.no; flt.state = 'every'; view = 'list'; draw(); } $(`[data-r="${d.orig}"]`)?.scrollIntoView({ block: 'start' }); }
+  else if (d.pick) { const k = d.pick.replace(/\s/g, ''); cfg.names = [...cfg.names.filter(n => n.replace(/[\s·]/g, '') !== k), d.pick]; save(); run(); toast(`'${d.pick}'에 맞추도록 등록했습니다.`); }
+  else if (d.act === 'allon') { cfg.off = []; save(); run(); }
+  else if (b.id === 'aiOpen') openAi();
+  else if (b.id === 'aiCopy') $('#aiMsg').textContent = await copy($('#aiText').value, '복사했습니다.') ? '복사했습니다. 쓰시는 AI에 붙여 넣으세요.' : '복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.';
+  else if (d.act === 'closeAi') $('#ai').close();
+  else if (b.id === 'print') { if (view === 'list') { shown = 1e9; drawList(); } window.print(); }
   else if (b.id === 'sendAll') openSend(visible());
   else if (b.id === 'msgCopy') { if (await copy($('#msgText').value, '복사했습니다. 메신저에 붙여 넣으세요.')) $('#send').close(); else $('#sendMsg').textContent = '복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.'; }
   else if (b.id === 'sheetPush') pushSheet(b);
@@ -295,7 +352,7 @@ document.addEventListener('click', async ev => {
   else if (d.act === 'goset') { $('#send').close(); view = 'send'; draw(); keepTab(); $('#sheetIn').focus(); }
   else if (d.act === 'cpurl') copy(cfg.sheet, '시트 주소를 복사했습니다.');
   else if (d.act === 'rsurl') { cfg.sheet = SHEET; save(); draw(); }
-  else if (d.act === 'wipe') { books = []; done.clear(); run(); toast('넣은 파일을 모두 지웠습니다.'); }
+  else if (d.act === 'wipe') { if (b.closest('#tools') && !b.dataset.sure) { const t = b.textContent; b.dataset.sure = 1; b.textContent = '한 번 더 누르면 지웁니다'; setTimeout(() => { delete b.dataset.sure; b.textContent = t; }, 4000); return; } books = []; done.clear(); keep.clear(); opened.clear(); Object.assign(flt, { cls: null, no: '', item: '', cat: '', q: '', state: 'todo', kind: 'fix', lv: new Set(LV) }); $('#errors').innerHTML = ''; run(); scrollTo(0, 0); toast('넣은 파일을 모두 지웠습니다.'); }
   else if (d.no) { flt.no = flt.no === d.no ? '' : d.no; refilter(); }
   else if (d.item) { flt.item = flt.item === d.item ? '' : d.item; refilter(); }
   else if (d.cat) { flt.cat = flt.cat === d.cat ? '' : d.cat; refilter(); }
@@ -316,7 +373,7 @@ document.addEventListener('click', async ev => {
   else if (d.act === 'add') { cfg.words.unshift({ lv: '위반', words: '', fix: '', why: '직접 추가한 말', ref: '' }); draw(); $('[data-w="0"]').focus(); }
   else if (d.act === 'exp') toast(await download(JSON.stringify(cfg, null, 1), '생기부검토_단어목록.json', 'application/json') || '단어 목록을 저장했습니다.');
   else if (d.act === 'imp') $('#impFile').click();
-  else if (d.act === 'reset') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '추가한 단어가 사라집니다. 한 번 더 누르면 되돌립니다'; } else { const { sheet, hook, mode } = cfg; cfg = { ...fresh(), sheet, hook, mode }; save(); run(); } }
+  else if (d.act === 'reset') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '추가한 단어가 사라집니다. 한 번 더 누르면 되돌립니다'; } else { const { sheet, hook, mode, off, names, dupMin, set } = cfg; cfg = { ...fresh(), sheet, hook, mode, off, names, dupMin, set }; save(); run(); } }
   else if (b.id === 'xlsx') { toast(await download(Core.report(res, recs), `생기부_검토결과_${today()}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') || '검토 결과를 엑셀로 저장했습니다. 학생 글이 들어 있으니 관리에 주의하세요.'); }
 });
 document.addEventListener('change', async ev => {
@@ -339,6 +396,10 @@ document.addEventListener('change', async ev => {
     if (k === 'sheet' ? v && !okSheet(v) : v && !okHook(v)) { toast(k === 'sheet' ? '구글 시트 주소는 https://docs.google.com/spreadsheets/로 시작합니다.' : '앱스 스크립트 주소는 https://script.google.com/macros/로 시작해 /exec로 끝납니다.'); t.value = cfg[k]; return; }
     cfg[k] = v; save(); draw(); toast('주소를 저장했습니다.');
   }
+  else if (d.off) { cfg.off = t.checked ? cfg.off.filter(x => x !== d.off) : [...cfg.off, d.off]; save(); run(); $(`[data-off="${d.off}"]`)?.focus({ preventScroll: true }); }
+  else if (t.id === 'dupMin') { cfg.dupMin = Math.min(100, Math.max(15, Math.round(+t.value) || 30)); save(); run(); }
+  else if (t.id === 'names') { cfg.names = [...new Set(t.value.split('\n').map(x => x.trim().replace(/\s+/g, ' ')).filter(x => x.length > 1))]; save(); run(); toast('활동 명칭을 저장했습니다.'); }
+  else if (t.id === 'aiSel') aiText();
   else if (t.id === 'fState') { flt.state = t.value; refilter(); }
   else if (t.id === 'fCls') { flt.cls = t.value; flt.no = flt.item = ''; refilter(); }
 });

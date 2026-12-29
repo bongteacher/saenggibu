@@ -17,7 +17,7 @@ input,select,textarea{background:#fff;border:1px solid #cbd4e6;border-radius:10p
 #app{max-width:1560px;margin:0 auto;background:var(--soft);border-radius:26px;min-height:calc(100vh - 44px)}
 #top{display:flex;gap:20px;align-items:center;background:#fff;padding:20px 32px;border-radius:26px 26px 0 0}
 .logo{display:flex;gap:13px;align-items:center;width:252px;flex:none}.logo i{width:32px;height:32px;border-radius:50%;border:9px solid var(--blue)}
-#search{position:relative;flex:1;max-width:560px}#search input{width:100%;padding:11px 46px 11px 18px}#search svg{position:absolute;right:15px;top:12px;color:var(--dim)}#xlsx{margin-left:auto;padding:11px 20px}
+#search{position:relative;flex:1;max-width:560px}#search input{width:100%;padding:11px 46px 11px 18px}#search svg{position:absolute;right:15px;top:12px;color:var(--dim)}#tools{display:flex;gap:9px;flex-wrap:wrap;background:#0b2f6b;padding:13px 32px}#tools button{border:0;border-radius:99px;background:#ffffff24;color:#fff;padding:8px 18px}#tools button:not(:disabled):hover{background:#ffffff42;color:#fff}#tools [aria-current]{background:#fff!important;color:#0b2f6b!important}#tools #xlsx{background:#f2b134;color:#2c1d00}#tools #xlsx:not(:disabled):hover{background:#ffc655;color:#2c1d00}
 #grid{display:grid;grid-template-columns:288px minmax(0,1fr)}
 aside{padding:26px 20px;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;scrollbar-width:thin}
 #nav{display:grid;gap:3px}#nav button{display:flex;gap:14px;align-items:center;border:0;background:none;padding:11px 18px;color:var(--dim);border-radius:12px;text-align:left}#nav button:not(:disabled):hover{background:#e3ebfb;color:var(--ink)}#nav [aria-current]{background:var(--blue)!important;color:#fff!important}
@@ -47,7 +47,9 @@ mark{color:inherit;border-radius:6px;padding:3px 2px;box-decoration-break:clone;
 .area,.sum{padding:18px 22px;margin-bottom:14px}.area>header,.sum>header{display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap}.area>header strong{font-size:24px;line-height:1}.area>header .lvs{margin-right:auto}.sum>header .dim{margin-right:auto}.area .chips{margin-top:12px}.docs{margin-top:16px}.docs .doc{background:#fff;border:1px solid var(--line);padding:18px 20px;margin-bottom:12px}[data-r]{scroll-margin-top:12px}
 .sum table{margin-top:8px}.sum td{vertical-align:top;padding:9px 12px}.sum td:nth-child(3){min-width:250px;width:38%}.sum td:nth-child(5){font-size:14px;min-width:170px}.sum .sub td{border-top:0}.sum .no{border:0;padding:2px 11px;font-size:14px}.sum .no:hover{color:#fff;background:#003f9f}.spot{display:block;line-height:1.8}
 #kinds{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}#kinds button{border-radius:99px}#kinds [aria-pressed=true],.modes [aria-pressed=true]{background:var(--pale);border-color:var(--blue);color:var(--blue)}
-#send{margin:auto;border:0;border-radius:22px;padding:26px 28px;width:min(660px,calc(100vw - 24px));max-height:92vh;color:var(--ink);overflow:auto}#send::backdrop{background:#14142b80}#send header{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}#send header button{margin-left:auto}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.modes button{padding:12px 14px;text-align:left;white-space:normal}.modes small{display:block;font-weight:400;color:var(--dim)}#msgText{width:100%;height:270px;font-size:14px;margin-bottom:12px}#send ol{padding-left:22px;margin-bottom:14px}#send .note{margin:14px 0 0;font-size:14px}#sendMsg{margin-top:12px;font-weight:700;color:var(--blue)}#sheetUrl{color:var(--blue);font-size:13px;overflow-wrap:anywhere}
+.same,.pairs p{line-height:1.9;max-width:62em}.same{margin-top:10px}.whos{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pairs{list-style:none;padding:0;margin-top:10px;display:grid;gap:10px}.pairs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:10px}.sep{margin:26px 0 2px}.sepd{margin-bottom:12px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px 18px;margin-top:14px}.checks label{display:flex;gap:11px;padding:9px 12px;border-radius:12px;background:var(--soft);cursor:pointer}.checks input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--blue)}.checks small{display:block;color:var(--dim);font-size:13px}#names{width:100%;margin-top:12px}.forms{display:flex;gap:7px;flex-wrap:wrap}.forms button{padding:4px 12px}.forms [aria-pressed=true]{background:var(--pale);border-color:var(--blue);color:var(--blue)}
+dialog{margin:auto;border:0;border-radius:22px;padding:26px 28px;width:min(660px,calc(100vw - 24px));max-height:92vh;color:var(--ink);overflow:auto}dialog::backdrop{background:#14142b80}dialog header{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}dialog header button{margin-left:auto}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.modes button{padding:12px 14px;text-align:left;white-space:normal}.modes small{display:block;font-weight:400;color:var(--dim)}#msgText,#aiText{width:100%;height:270px;font-size:14px;margin-bottom:12px}#send ol{padding-left:22px;margin-bottom:14px}dialog .note{margin:14px 0 0;font-size:14px}#sendMsg,#aiMsg{margin-top:12px;font-weight:700;color:var(--blue)}#sheetUrl{color:var(--blue);font-size:13px;overflow-wrap:anywhere}
 .btn{display:inline-block;background:var(--blue);color:#fff;border-radius:10px;padding:7px 16px;font-weight:600;text-decoration:none}.btn:hover{background:#003f9f}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.two div{background:var(--soft);border-radius:14px;padding:16px 18px}.url{display:block;margin:14px 0 8px;font-weight:600}.url input{display:block;width:100%;margin-top:6px;font-weight:400}.acts2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.pad+.pad{margin-top:18px}.why1{background:var(--pale);border-radius:14px;padding:13px 18px;margin:12px 0}
 .lvs,.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:0;background:var(--pale);color:#003a91;border-radius:8px;padding:2px 0;width:32px;font-size:13px}.area footer{display:flex;gap:8px;margin-top:auto}.area footer button{flex:1;padding:6px 8px;font-size:14px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-size:13px;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.nw{white-space:nowrap}.fixc{color:var(--blue)}#v-word .card{padding:8px 12px}
@@ -58,15 +60,17 @@ mark{color:inherit;border-radius:6px;padding:3px 2px;box-decoration-break:clone;
 footer.end{padding:0 32px 28px;color:var(--dim);font-size:13px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1180px){.cols2{grid-template-columns:1fr;gap:16px}#overview{grid-template-columns:minmax(0,1fr)}.ring{display:none}}
-@media(max-width:860px){.two{grid-template-columns:1fr}.area,.sum{padding:16px}#send{padding:20px 16px}body{padding:0}#app,#top{border-radius:0}#grid{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;border:0;padding:16px}#nav{grid-template-columns:1fr 1fr}#nav button{padding:9px 12px;gap:8px;white-space:normal}#nums{grid-template-columns:repeat(10,1fr)}main{padding:16px}#top{flex-wrap:wrap;padding:16px}.logo{width:auto}#search{order:3;flex-basis:100%;max-width:none}.report{grid-template-columns:minmax(0,1fr);padding:18px}.cols em{font-size:9px}.chart{padding:12px 10px 8px}.plot{gap:5px}#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#tiles .ic{display:none}#tiles button{padding:12px}#tiles small{display:none}#tiles strong{font-size:24px}.by{margin-left:0}.doc{padding:18px}}
+@media(max-width:860px){.two{grid-template-columns:1fr}.area,.sum{padding:16px}dialog{padding:20px 16px}#tools{padding:12px 16px}#tools button{padding:7px 13px;font-size:14px}body{padding:0}#app,#top{border-radius:0}#grid{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;border:0;padding:16px}#nav{grid-template-columns:1fr 1fr}#nav button{padding:9px 12px;gap:8px;white-space:normal}#nums{grid-template-columns:repeat(10,1fr)}main{padding:16px}#top{flex-wrap:wrap;padding:16px}.logo{width:auto}#search{order:3;flex-basis:100%;max-width:none}.report{grid-template-columns:minmax(0,1fr);padding:18px}.cols em{font-size:9px}.chart{padding:12px 10px 8px}.plot{gap:5px}#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#tiles .ic{display:none}#tiles button{padding:12px}#tiles small{display:none}#tiles strong{font-size:24px}.by{margin-left:0}.doc{padding:18px}}
+@media print{body{background:#fff;padding:0}#top,#tools,aside,#overview,#bar,.end,#toast,.note,main button:not(.no),.acts,#alerts{display:none!important}#grid{display:block}main{padding:0}#app{background:#fff}.card{border:1px solid #ccd;border-radius:8px;break-inside:auto}.doc li,tr,.pairs li{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.scroll{overflow:visible}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style></head><body><div id="app">
 <header id="top"><div class="logo"><i></i><h1>2026 생활기록부 검토</h1></div>
-<label id="search"><input id="q" type="search" placeholder="문안에서 찾기" aria-label="문안에서 찾기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></label><button id="xlsx" class="pri">결과를 엑셀로 저장</button></header>
+<label id="search"><input id="q" type="search" placeholder="문안에서 찾기" aria-label="문안에서 찾기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></label></header>
+<nav id="tools" aria-label="도구"><button data-view="rules">검사 기준</button><button data-view="set">검사 설정</button><button data-view="names">활동 명칭</button><button id="aiOpen">AI 정밀 검토용 복사</button><button id="xlsx">결과 엑셀 저장</button><button id="print">인쇄</button><button data-act="wipe">파일 지우고 처음으로</button></nav>
 <div id="grid"><aside><nav id="nav" aria-label="보기"></nav><div id="side2"><section><div id="clsBox"></div><div id="nums"></div><p class="dim legend"><i></i>고칠 것이 남은 번호</p></section><section><h2>항목과 과목</h2><div id="items" class="rows"></div></section><section><h2>지적 종류</h2><div id="cats" class="rows"></div></section></div></aside>
 <main><div id="errors" role="alert"></div><div id="alerts"></div><div id="overview"></div>
 <div id="bar"><div id="tiles"></div><div id="filter"><div id="kinds"></div><select id="fState" aria-label="처리 상태"><option value="todo">아직 처리하지 않은 것</option><option value="done">처리한 것</option><option value="all">모든 지적</option><option value="every">문제 없는 글까지 모두</option></select><span id="active"></span><span id="count" role="status"></span><button id="sendAll" title="지금 화면에 보이는 지적을 한꺼번에 보냅니다">보이는 것 모두 보내기</button></div></div>
-<div id="v-sum"></div><div id="v-list"></div><div id="v-area"></div><div id="v-word"></div><div id="v-words"></div><div id="v-send"></div><div id="v-dates"></div>
+<div id="v-sum"></div><div id="v-list"></div><div id="v-area"></div><div id="v-word"></div><div id="v-words"></div><div id="v-send"></div><div id="v-dup"></div><div id="v-names"></div><div id="v-rules"></div><div id="v-set"></div>
 <div id="v-files"><section class="card pad"><h2>검토할 엑셀 넣기</h2><label id="drop"><input type="file" id="pick" multiple accept=".xls,.xlsx,.xlsm,.xlsb,.xlt,.xltx,.xltm,.ods,.csv,.tsv,.txt,.xml,.htm,.html"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M8 9l4-4 4 4"/><path d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg><b>엑셀 파일을 끌어 놓거나 눌러서 고르세요</b><span class="dim">창체, 과세특, 행발을 한꺼번에 넣어도 됩니다. XLS DATA, 엑셀 통합 문서 등 엑셀 파일이면 모두 읽습니다. 파일은 이 컴퓨터 안에서만 검사합니다.</span></label><ul id="files"></ul></section>
 <section class="card pad"><h2>나이스에서 받는 방법</h2><p class="why1"><b>이름, 학교명, 사용자명은 왜 지우나요?</b><br>학생 개인정보를 보호하기 위해서입니다. 검사에는 번호와 글만 있으면 되므로, 누구인지 알 수 있는 칸은 넣기 전에 지워 주세요.</p><p><b>학생부 항목별 조회 → 영역 선택 → 저장 → XLS DATA 저장</b></p><div class="scroll"><table><thead><tr><th>영역</th><th>조회 조건</th><th>엑셀에서 지울 곳 (왼쪽부터 순서대로)</th></tr></thead><tbody><tr><td><b>창체</b></td><td>현재학년</td><td><span class="del">B열 이름</span> → <span class="del">J열 학교명</span></td></tr><tr><td><b>과세특</b></td><td>현재학년(과목별)</td><td><span class="del">E열 이름</span> → <span class="del">L열 학교명</span></td></tr><tr><td><b>행발</b></td><td>현재학년</td><td><span class="del">B열 이름</span> → <span class="del">G열 학교명</span> → <span class="del">3행 사용자명</span></td></tr></tbody></table></div><p class="dim">표의 위치는 XLS DATA로 받았을 때입니다. 하나를 지우면 뒤의 열이 앞으로 당겨지므로 순서를 지켜 주세요.</p><p class="dim">다른 형태로 받으면 열 위치가 다를 수 있습니다. 그때는 '성명', '학교명', '사용자명'이 적힌 곳을 찾아 지우면 됩니다. 남아 있으면 몇 열인지 알려 드리고, 위치가 달라도 검사는 그대로 됩니다.</p></section></div>
 </main></div><input type="file" id="impFile" accept=".json" hidden>
@@ -75,7 +79,7 @@ footer.end{padding:0 32px 28px;color:var(--dim);font-size:13px}
 <div class="modes"><button data-mode="msg">메신저로 보내기<small>글을 복사해 담당 선생님께</small></button><button data-mode="sheet">시트에 모으기<small>여러 반의 요청을 한곳에</small></button></div>
 <div id="byMsg"><textarea id="msgText" aria-label="보낼 글"></textarea><button id="msgCopy" class="pri">글 복사하기</button></div>
 <div id="bySheet"><div id="sheetAuto"><button id="sheetPush" class="pri">시트에 바로 넣기</button></div><div id="sheetNone"><p>아직 모을 시트 주소가 없습니다. 공유받은 구글 시트 주소를 한 번만 넣으면 됩니다.</p><p style="margin-top:10px"><button class="pri" data-act="goset">시트 주소 넣기</button></p></div><div id="sheetHow"><ol><li>아래 버튼을 누르면 내용이 복사되고 시트가 열립니다.</li><li>'모으기' 시트에서 A열의 첫 빈칸을 누르고 Ctrl+V를 누릅니다.</li><li>'과목별 정렬' 시트에 과목, 반, 번호 순서로 자동 정렬됩니다.</li></ol><a id="sheetGo" class="btn" target="_blank" rel="noopener noreferrer">복사하고 시트 열기</a></div><p class="note">학생 이름은 들어가지 않지만 반, 번호와 고칠 부분의 글 일부가 들어갑니다. 시트 주소는 선생님끼리만 나눠 주세요.</p><p style="margin-top:10px"><a id="sheetUrl" target="_blank" rel="noopener noreferrer"></a></p></div>
-<p id="sendMsg" role="status"></p></dialog><div id="toast" role="status"></div>
+<p id="sendMsg" role="status"></p></dialog><dialog id="ai" aria-labelledby="aiT"><header><h2 id="aiT">AI 정밀 검토용 복사</h2><span id="aiLen" class="dim"></span><button data-act="closeAi">닫기</button></header><p style="margin:12px 0">규칙으로 찾기 어려운 어색한 문장과 맞춤법을 AI에게 물어볼 글입니다. 영역을 고르고 복사해 쓰시는 AI에 붙여 넣으세요.</p><p><select id="aiSel" aria-label="영역" style="width:100%;margin-bottom:10px"></select></p><textarea id="aiText" aria-label="AI에 넣을 글"></textarea><button id="aiCopy" class="pri">글 복사하기</button><p class="note">학생 글 전체가 외부 AI로 나가게 됩니다. 이름이 없어도 학생 기록이므로 학교 지침을 먼저 확인하고, 입력한 내용을 학습에 쓰지 않는 설정에서만 쓰세요. 이 프로그램이 직접 보내지는 않습니다.</p><p id="aiMsg" role="status"></p></dialog><div id="toast" role="status"></div>
 <script>/* ===== 1. 엑셀 읽기 (외부 라이브러리 없음) ===== */
 const Core = (() => {
 'use strict';
@@ -509,11 +513,39 @@ const SPELL = [
   ['컨텐츠', '콘텐츠'], ['메세지', '메시지'], ['리더쉽', '리더십'], ['멤버쉽', '멤버십'], ['파트너쉽', '파트너십'], ['프리젠테이션', '프레젠테이션'], ['악세사리', '액세서리'], ['어플리케이션', '애플리케이션'], ['메뉴얼', '매뉴얼'], ['네비게이션', '내비게이션'],
   ['타겟', '타깃'], ['블럭', '블록'], ['레포트', '리포트'], ['워크샵', '워크숍'], ['팜플렛', '팸플릿'], ['앙케이트', '앙케트'], ['케릭터', '캐릭터'], ['데이타', '데이터'], ['디지탈', '디지털'], ['로보트', '로봇'], ['스케쥴', '스케줄'], ['비젼', '비전'], ['카톨릭', '가톨릭'],
   ['우리 나라', '우리나라'], ['뿐만아니라', '뿐만 아니라'], ['뿐 만 아니라', '뿐만 아니라'], ['여러가지', '여러 가지'], ['몇가지', '몇 가지'], ['첫번째', '첫 번째'],
-].map(([a, b]) => [new RegExp(a, 'g'), () => b]).concat([
+  ['어떻해', '어떡해'], ['오랜동안', '오랫동안'], ['요세', '요새'], ['건들이', '건드리'], ['구렛나루', '구레나룻'], ['널부러', '널브러'], ['닥달', '닦달'], ['덤테기', '덤터기'], ['되물림', '대물림'], ['뒷처리', '뒤처리'], ['뒷풀이', '뒤풀이'],
+  ['맛배기', '맛보기'], ['무릎쓰', '무릅쓰'], ['미쳐 못', '미처 못'], ['바램을', '바람을'], ['바램이', '바람이'], ['발자욱', '발자국'], ['부주위', '부주의'], ['설겆이', '설거지'], ['승락', '승낙'], ['쑥맥', '숙맥'], ['안절부절하', '안절부절못하'], ['애띤', '앳된'], ['어줍잖', '어쭙잖'], ['얼키고설', '얽히고설'],
+  ['유래없', '유례없'], ['유래 없', '유례없'], ['으례', '으레'], ['인권비', '인건비'], ['임마', '인마'], ['있다가 다시', '이따가 다시'], ['잠궜', '잠갔'], ['장농', '장롱'], ['절대절명', '절체절명'], ['주워진', '주어진'], ['주위깊', '주의 깊'], ['주의깊', '주의 깊'], ['책임감있', '책임감 있'], ['천상 ', '천생 '],
+  ['체계잡', '체계 잡'], ['통털어', '통틀어'], ['풍지박산', '풍비박산'], ['하마트면', '하마터면'], ['해꼬지', '해코지'], ['핼쓱', '핼쑥'], ['흐트려', '흩트려'], ['흩으러', '흐트러'], ['끈임없', '끊임없'], ['끊임 없', '끊임없'], ['거침 없', '거침없'], ['꾸준 히', '꾸준히'], ['서스럼', '스스럼'], ['아낌 없', '아낌없'], ['변함 없', '변함없'],
+  ['열심이 ', '열심히 '], ['열씸', '열심'], ['깊히', '깊이'], ['높히', '높이'], ['가까히', '가까이'], ['많히', '많이'], ['틈틈 히', '틈틈이'], ['반듯히', '반듯이'], ['뚜렷히', '뚜렷이'], ['또렷히', '또렷이'], ['느긋히', '느긋이'], ['지긋히', '지긋이'], ['따뜻히', '따뜻이'], ['낱낱히', '낱낱이'], ['겹겹히', '겹겹이'], ['샅샅히', '샅샅이'], ['간간히', '간간이'], ['번거로히', '번거로이'],
+  ['꼼꼼이', '꼼꼼히'], ['간단이', '간단히'], ['솔직이', '솔직히'], ['성실이 ', '성실히 '], ['충분이 ', '충분히 '], ['당당이 ', '당당히 '], ['철저이', '철저히'], ['명확이', '명확히'], ['정확이', '정확히'], ['적극적으러', '적극적으로'], ['적극적르로', '적극적으로'],
+  ['있슴니다', '있습니다'], ['낳은 결과', '나은 결과'], ['더 낳은', '더 나은'], ['보다 낳은', '보다 나은'], ['병이 낳', '병이 나'], ['문제를 맞추', '문제를 맞히'], ['정답을 맞추', '정답을 맞히'], ['답을 맞춤', '답을 맞힘'], ['가르켜 줌', '가르쳐 줌'], ['친구를 가르키', '친구를 가르치'], ['친구들을 가르키', '친구들을 가르치'], ['방향을 가르치', '방향을 가리키'],
+  ['로써의', '로서의'], ['학생으로써', '학생으로서'], ['반장으로써', '반장으로서'], ['부장으로써', '부장으로서'], ['일원으로써', '일원으로서'], ['구성원으로써', '구성원으로서'], ['리더로써', '리더로서'], ['회장으로써', '회장으로서'], ['조장으로써', '조장으로서'], ['대표로써', '대표로서'],
+  ['를 통한여', '를 통하여'], ['함께하 는', '함께하는'], ['일으켜킴', '일으킴'], ['부딪혀 봄', '부딪쳐 봄'], ['뒤덮힌', '뒤덮인'], ['뒤덮혀', '뒤덮여'], ['쌓여진', '쌓인'], ['나뉘어진', '나뉜'], ['보여진', '보인'], ['보여짐', '보임'], ['잊혀진', '잊힌'], ['잊혀짐', '잊힘'], ['쓰여진', '쓰인'], ['씌여진', '쓰인'], ['짜여진', '짜인'], ['불리워', '불려'], ['되어짐', '됨'], ['되어진', '된'], ['생각되어지', '생각되'],
+  ['알맞는', '알맞은'], ['걸맞는', '걸맞은'], ['거칠은', '거친'], ['녹슬은', '녹슨'], ['낯설은', '낯선'], ['서투른 ', '서투른 '], ['서툴은', '서툰'], ['내노라', '내로라'], ['내딛었', '내디뎠'], ['내딛음', '내디딤'], ['머물었', '머물렀'], ['서둘었', '서둘렀'], ['치뤘', '치렀'], ['치룸', '치름'], ['치루', '치르'], ['담궜', '담갔'], ['들렸다가', '들렀다가'], ['본따', '본떠'], ['본딴', '본뜬'], ['잇따른', '잇따른'],
+  ['깨닳', '깨달'], ['깨닿', '깨달'], ['꺠닫', '깨닫'], ['열띈', '열띤'], ['띄고 있', '띠고 있'], ['두드려짐', '두드러짐'], ['두들어지', '두드러지'], ['돋보임을 보임', '돋보임'], ['뛰어 남', '뛰어남'], ['뛰어 난', '뛰어난'], ['남 다른', '남다른'], ['남 달리', '남달리'],
+  ['피로회복', '피로 해소'], ['유도심문', '유도신문'], ['삼오제', '삼우제'], ['성대묘사', '성대모사'], ['괴변', '궤변'], ['막연한 사이', '막역한 사이'], ['희노애락', '희로애락'], ['혈혈단신', '혈혈단신'], ['산수갑산', '삼수갑산'], ['동거동락', '동고동락'], ['일사분란', '일사불란'], ['야밤도주', '야반도주'], ['양수겹장', '양수겸장'], ['사사받', '사사하'],
+  ['컨트롤 타워', '컨트롤 타워'], ['까페', '카페'], ['꽁트', '콩트'], ['나레이션', '내레이션'], ['다이나믹', '다이내믹'], ['데뷰', '데뷔'], ['디렉토리', '디렉터리'], ['라이센스', '라이선스'], ['랑데뷰', '랑데부'], ['런닝', '러닝'], ['레크레이션', '레크리에이션'], ['렌트카', '렌터카'], ['로케트', '로켓'], ['리모콘', '리모컨'], ['마니아층', '마니아층'], ['매니아', '마니아'], ['맛사지', '마사지'], ['모짜르트', '모차르트'],
+  ['미스테리', '미스터리'], ['바베큐', '바비큐'], ['밧데리', '배터리'], ['뱃지', '배지'], ['부페', '뷔페'], ['브릿지', '브리지'], ['비지니스', '비즈니스'], ['비스켓', '비스킷'], ['세레모니', '세리머니'], ['센타', '센터'], ['소세지', '소시지'], ['쇼파', '소파'], ['수퍼', '슈퍼'], ['스폰지', '스펀지'], ['스티로폴', '스티로폼'], ['심볼', '심벌'], ['싸이트', '사이트'], ['싸이클', '사이클'], ['쏘스', '소스'], ['아이디얼', '아이디얼'],
+  ['알콜', '알코올'], ['앰블란스', '앰뷸런스'], ['에어콘', '에어컨'], ['엔돌핀', '엔도르핀'], ['오리지날', '오리지널'], ['옵저버', '옵서버'], ['윈도우즈', '윈도'], ['인스턴스', '인스턴스'], ['자켓', '재킷'], ['째즈', '재즈'], ['쥬스', '주스'], ['초콜렛', '초콜릿'], ['카운셀링', '카운슬링'], ['카달로그', '카탈로그'], ['카라멜', '캐러멜'], ['커텐', '커튼'], ['컴플렉스', '콤플렉스'], ['컷팅', '커팅'], ['콘테이너', '컨테이너'], ['콜렉션', '컬렉션'], ['콤마', '콤마'], ['쿠테타', '쿠데타'],
+  ['크리스찬', '크리스천'], ['타이타닉', '타이태닉'], ['탈랜트', '탤런트'], ['텔레비젼', '텔레비전'], ['트랜드', '트렌드'], ['판넬', '패널'], ['팡파레', '팡파르'], ['퍼니쳐', '퍼니처'], ['페스티발', '페스티벌'], ['포탈 사이트', '포털 사이트'], ['포퓰러', '포퓰러'], ['푸드트럭', '푸드 트럭'], ['플래쉬', '플래시'], ['플랭카드', '플래카드'], ['플랜카드', '플래카드'], ['피켓팅', '피케팅'], ['해드폰', '헤드폰'], ['헐리우드', '할리우드'], ['화이팅', '파이팅'], ['후라이팬', '프라이팬'], ['휴매니즘', '휴머니즘'],
+  ['시뮬레이숀', '시뮬레이션'], ['알고리듬', '알고리즘'], ['프로토콜 ', '프로토콜 '], ['컨퍼런스', '콘퍼런스'], ['컨셉트', '콘셉트'], ['컨테스트', '콘테스트'], ['컨소시움', '컨소시엄'], ['커리큘럼', '커리큘럼'], ['캐릭타', '캐릭터'], ['테크놀러지', '테크놀로지'], ['메카니즘', '메커니즘'], ['매커니즘', '메커니즘'], ['매카니즘', '메커니즘'], ['포트폴리어', '포트폴리오'], ['프로포즈', '프러포즈'], ['팜플랫', '팸플릿'], ['심포지움', '심포지엄'], ['스페샬', '스페셜'], ['스태미너', '스태미나'], ['아이덴티디', '아이덴티티'],
+].filter(([a, b]) => a !== b).map(([a, b]) => [new RegExp(a, 'g'), () => b, a]).concat([
   [/컨셉(?!트)/g, () => '콘셉트'],
   [/(?<=^|\s)들어(?=내|남|났)/g, () => '드러'],
   [/(?<=^|\s)구지(?=\s)/g, () => '굳이'],
   [/[았었였했]슴/g, m => m[0] + '음'], [/[있없]슴/g, m => m[0] + '음'],
+  [/(?<![가-힣])(?:두|세|네|여러)번(?=\s|에|의|을|이나|씩|[,.]|$)/g, m => m.replace('번', ' 번')],
+  [/(?<![가-힣])(?:(?:한|두|세|네|몇)(?:명|개|가지|단계|문장|종류|권)|[두세네몇](?:시간|편))(?=[가-힣\s,.])/g, m => m[0] + ' ' + m.slice(1)],
+  [/(?<=[가-힣])(?:하기|되기|보기|찾기|이기|높이기|돕기|알기)위(?=해|한|하여)/g, m => m.replace('위', ' 위')],
+  [/(?<=[가-힣](?:을|를|에|과|와))(?:통해|위해|대해|대한|관한|관해|따라|따른|비해|의해|함께)(?=\s|서|[,.])/g, m => ' ' + m],
+  [/(?<=[가-힣](?:하는|있는|없는|되는|다른|같은))(?:점(?=이|을|에)|데(?=\s|에)|등(?=\s|의|을))/g, m => ' ' + m],
+  [/(?<=[가-힣](?:하는|있는|없는|되는))(?:방법|과정|모습|태도|능력|방안|이유|자세|학생)(?=을|이|에|으|과|의|임|\s)/g, m => ' ' + m],
+  [/(?<=^|\s)(?:이러한|그러한|다양한|새로운|훌륭한|뛰어난|꾸준한|적극적인|창의적인|구체적인|논리적인)(?=[가-힣])/g, m => m + ' '],
+  [/(?<=[가-힣]) (?=(?:에서|에게|으로|까지|부터|처럼|조차|마저|을|를|은|는|의)(?:\s|[,.]))/g, () => '앞말에 붙이기'],
+  [/(?<=[가-힣]) (?=(?:하였음|하였으며|했음|함으로써|됨으로써|시킴|되었음)(?:\s|[,.]))/g, () => '앞말에 붙이기'],
+  [/([가-힣]{2,}(?:을|를|은|는|에서|으로)) \1(?=\s)/g, m => m.split(' ')[0]],
+  [/(?<=[가-힣])(을를|를을|은는|에에|를를)(?=\s)/g, m => '조사 하나만 남기기'],
   [/(?<=^|\s)(?:두|세|네|다섯)번째/g, m => m.replace('번째', ' 번째')],
   [/(?:할|한|된|될|인|하는|있는|없는)것(?=을|이|은|임|의|과|으)/g, m => m.replace('것', ' 것')],
   [/(?:할|될|볼|갈|쓸)때/g, m => m.replace('때', ' 때')],
@@ -522,6 +554,8 @@ const SPELL = [
   [/(?<=\s)수(?:있|없)/g, m => '수 ' + m[1]],
   [/(?<![가-힣])[가-힣]*[할될볼갈쓸알줄올살풀릴길칠을]수\s?(?:있|없)/g, m => m.replace(/수\s?(.)$/, ' 수 $1')],
 ]);
+
+const SPELL_ANY = new RegExp(SPELL.filter(x => x[2]).map(x => x[2]).join('|'));
 
 /* ===== 4. 검사 ===== */
 const jong = c => { const k = c.charCodeAt(0) - 0xac00; return k >= 0 && k < 11172 ? k % 28 : -1; };
@@ -549,11 +583,18 @@ const LIMIT = { '창체': 1500, '세특': 1500, '행특': 900 };
 const COMMON = /^(공통국어|공통수학|공통영어|통합사회|통합과학|한국사|과학탐구실험)[12]$/;
 const EMPTY_OK = /^(?:장기결석|위탁학생|순회교육)으로 (?:특이사항|활동 내용이) 없음\.?$/;
 
+/* 표기 통일: 조사와 어미를 뗀 앞부분만 견줌 */
+const TAIL = /(?:에서는|에서의|에서도|으로서|으로써|으로는|으로의|이라는|에서|에게|으로|로서|로써|까지|부터|처럼|보다|이나|이며|이고|라는|에는|에도|하는|하며|하고|하여|하기|하게|하면|했고|했으며|을|를|이|가|은|는|의|에|로|과|와|도|만|함|한|할|해|임|인|됨|된)$/;
+const stem = w => { const m = w.match(TAIL); return m && w.length - m[0].length > 3 ? w.slice(0, -m[0].length) : w; };
+const VERBAL = /(?:[을를은는의에와]|으로|에서|하고|하며|하여|해|하는|되는|있는|없는|[아어여워려켜쳐져며면고]|한|할|된|될)$/;
 function analyze(recs, cfg) {
+  const off = new Set(cfg.off || []), dupMin = Math.max(10, +cfg.dupMin || 30), regNames = (cfg.names || []).filter(n => n.trim().length > 1);
   const words = cfg.words, allow = new Set(cfg.allow), set = { ...DEFAULT_SET, ...cfg.set };
   const dict = words.flatMap(d => splitWords(d.words).map(w => ({ w, d, re: wordRe(w) }))).sort((a, b) => b.w.length - a.w.length);
+  for (const x of dict) x.two = x.w.replace(/\s+/g, '').slice(0, 2).toLowerCase();
   const all = [];
   const F = (rec, lv, cat, s, e, why, fix = '', ref = '') => {
+    if (off.has(cat)) return null;
     const hit = s == null ? '' : rec.text.slice(s, e);
     if (hit && allow.has(hit.trim())) return null;
     const f = { rec, lv, cat, s, e, hit, why, fix, ref }; all.push(f); return f;
@@ -583,7 +624,8 @@ function analyze(recs, cfg) {
     const BOOK = ' 도서명·저자명이면 그대로 쓸 수 있습니다(p.157).';
 
     // 금지어·유의어
-    for (const { w, d, re } of dict) for (const m of t.matchAll(re)) {
+    const tight = t.replace(/\s+/g, '').toLowerCase(), near = new Set(); for (let i = 0; i < tight.length; i++) near.add(tight.substr(i, 2));   // 글에 있는 첫 두 글자로 후보를 줄임
+    for (const { w, d, re, two } of dict) if (two.length < 2 || near.has(two)) for (const m of t.matchAll(re)) {
       const s = m.index, e = s + m[0].length;
       if (!free(s, e) || DICT_EXC[w]?.test(t.slice(s, s + 12))) continue;
       taken.push([s, e]);
@@ -614,14 +656,15 @@ function analyze(recs, cfg) {
     for (const m of t.matchAll(/(?:^|(?<=\s))(?:\d{1,2}\)|[①-⑳]|[-*•▶■□○●※]\s)/g)) F(r, '주의', '특수문자', m.index, m.index + m[0].length, '문단 구분 기호나 번호는 쓰지 않습니다.', '삭제', '2026 기재요령 p.30');
     for (const m of t.matchAll(/[^\s가-힣ㄱ-ㅣA-Za-z0-9.,'"‘’‛“”„´`′″()\-–~·･ㆍ‧•?!:/%℃°Α-ω\u3040-\u30ff\u3400-\u9fff\u0400-\u04ff①-⑳]+/g)) if (!/^[*•▶■□○●※]$/.test(m[0]) || !/^\s|^$/.test(t[m.index - 1] || '')) F(r, '주의', '특수문자', m.index, m.index + m[0].length, '특수문자는 되도록 쓰지 않습니다.', '우리말로 바꾸거나 삭제', '2026 기재요령 p.30');
 
-    for (const m of t.matchAll(/[가-힣A-Za-z0-9]*(?:\s?[·･ㆍ‧•∙⋅]\s?[가-힣A-Za-z0-9]+)+|[·･ㆍ‧∙⋅]/g)) if (!allow.has('·') && !/^•\s/.test(m[0])) F(r, '주의', '가운뎃점', m.index, m.index + m[0].length, '가운뎃점은 되도록 쓰지 않습니다. 정식 명칭이면 허용하세요.', "쉼표나 '와/과'로 바꾸기", '2026 기재요령 p.30(특수문자)');
+    if (/[·･ㆍ‧•∙⋅]/.test(t)) for (const m of t.matchAll(/[가-힣A-Za-z0-9]*(?:\s?[·･ㆍ‧•∙⋅]\s?[가-힣A-Za-z0-9]+)+|[·･ㆍ‧∙⋅]/g)) if (!allow.has('·') && !/^•\s/.test(m[0])) F(r, '주의', '가운뎃점', m.index, m.index + m[0].length, '가운뎃점은 되도록 쓰지 않습니다. 정식 명칭이면 허용하세요.', "쉼표나 '와/과'로 바꾸기", '2026 기재요령 p.30(특수문자)');
     const curly = [...t.matchAll(/[‘’‛“”„´`′″]/g)].filter(m => !allow.has(m[0])).map(m => [m.index, m.index + 1]);
     if (curly.length) { const f = F(r, '주의', '따옴표', ...curly[0], `한글 프로그램에서 온 따옴표가 ${curly.length}개 있습니다. 엑셀이나 나이스에서 직접 입력한 '로 바꿔 주세요.`, "'"); if (f) f.more = curly; }
 
     // 문장 끝맺음, 긴 문장
     const sen = sentences(t); r.sen = sen;
     const spellHit = [];
-    for (const [re, fx] of SPELL) for (const m of t.matchAll(re)) { spellHit.push([m.index, m.index + m[0].length]); F(r, '주의', '맞춤법', m.index, m.index + m[0].length, '맞춤법이나 띄어쓰기를 확인하세요.', fx(m[0])); }
+    const someLit = SPELL_ANY.test(t);
+    for (const [re, fx, lit] of SPELL) if (!lit || someLit) for (const m of t.matchAll(re)) { spellHit.push([m.index, m.index + m[0].length]); F(r, '주의', '맞춤법', m.index, m.index + m[0].length, '맞춤법이나 띄어쓰기를 확인하세요.', fx(m[0])); }
     for (const [a, b] of sen) {
       let e = b; while (e > a && /[\s'"’”」』》.!?]/.test(t[e - 1])) e--;
       let core = t.slice(a, e); if (core.endsWith(')')) { const o = core.lastIndexOf('('); if (o > 0) core = core.slice(0, o).trimEnd(); }
@@ -634,7 +677,9 @@ function analyze(recs, cfg) {
 
     // 띄어쓰기, 문장부호
     const cut = i => r.joins.includes(i);
-    for (const m of t.matchAll(/(?<=\S)[ \u00a0\t]{2,}(?=\S)/g)) if (!r.joins.some(j => j >= m.index && j <= m.index + m[0].length)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '빈칸이 두 번 이상 들어 있습니다.', '빈칸 하나로');
+    for (const m of t.matchAll(/(?<=\S)[ \u00a0\t\u1680\u2000-\u200b\u202f\u3000]{2,}(?=\S)/g)) if (!r.joins.some(j => j > m.index && j < m.index + m[0].length)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '빈칸이 두 번 이상 들어 있습니다.', '빈칸 하나로');
+    for (const m of t.matchAll(/(?<=^|\n)[ \u00a0\t\u3000]+(?=\S)/g)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '글이나 문단 첫머리에 빈칸이 있습니다.', '빈칸 삭제');
+    for (const m of t.matchAll(/\( +(?=\S)|(?<=\S) +\)/g)) F(r, '주의', '띄어쓰기', m.index, m.index + m[0].length, '괄호 안쪽에 빈칸이 있습니다.', '빈칸 삭제');
     // 마침표 뒤가 붙은 곳은 나이스에서 나눈 문단이므로 지적하지 않음
     for (const m of t.matchAll(/[가-힣],(?=[가-힣])/g)) if (!cut(m.index + 2)) F(r, '주의', '띄어쓰기', m.index, m.index + 3, '쉼표 뒤를 띄어 씁니다.', '쉼표 뒤 띄우기');
     for (const m of t.matchAll(/(?<=[가-힣)])\s+[.,](?!\d)/g)) F(r, '주의', '문장부호', m.index, m.index + m[0].length, '문장부호 앞에 빈칸이 있습니다.', '빈칸 삭제');
@@ -650,7 +695,7 @@ function analyze(recs, cfg) {
 
     // 날짜와 임원 재임기간
     const okEnd = r.grade === '3' ? set.grad : set.ye;
-    for (const m of t.matchAll(/(전교|학년|학급)?[^.(]{0,12}?(?:부회장|회장|부반장|반장|부실장|실장)\s?\((\d{4}\.\d{1,2}\.\d{1,2})\.?\s?[-~]\s?(\d{4}\.\d{1,2}\.\d{1,2})\.?\)/g)) {
+    if (/장\s?\(\d/.test(t)) for (const m of t.matchAll(/(전교|학년|학급)?[^.(]{0,12}?(?:부회장|회장|부반장|반장|부실장|실장)\s?\((\d{4}\.\d{1,2}\.\d{1,2})\.?\s?[-~]\s?(\d{4}\.\d{1,2}\.\d{1,2})\.?\)/g)) {
       const s = m.index + m[0].lastIndexOf('('), e = m.index + m[0].length, [, , a, b] = m, REF = '2026 기재요령 p.83';
       if (!/전교|학년|학급/.test(t.slice(Math.max(0, m.index - 12), s))) F(r, '확인', '재임기간', s, e, "'전교', '학년', '학급' 가운데 어떤 임원인지 함께 씁니다.", '', REF);
       const ok = (a === set.t1s && (b === set.t1e || b === okEnd)) || (a === set.t2s && b === okEnd);
@@ -683,17 +728,86 @@ function analyze(recs, cfg) {
   // 같은 글, 같은 문장
   const who = r => (r.cls ? r.cls + ' ' : '') + r.no + '번';
   const names = (l, me) => { const o = l.filter(x => x !== me).map(x => x.cls === me.cls && x.file === me.file ? x.no + '번' : who(x)); return o.slice(0, 8).join(', ') + (o.length > 8 ? ` 외 ${o.length - 8}명` : ''); };
-  const full = new Map(), part = new Map(), same = new Set();
+  const full = new Map(), same = new Set();
   for (const r of recs) {
     const n = r.text.replace(/\s+/g, ' ').trim(); if (n.length < 15 || EMPTY_OK.test(n)) continue;
     const k = r.type + r.item + '|' + n; full.has(k) ? full.get(k).push(r) : full.set(k, [r]);
   }
   for (const l of full.values()) if (l.length > 1) for (const r of l) { same.add(r); F(r, '주의', '같은 글', null, null, `글 전체가 ${names(l, r)}과 같습니다.`, '학생별 특성이 드러나게 고치기', '2026 기재요령 p.82, p.95'); }
-  for (const r of recs) for (const [a, b] of r.sen || []) {
-    const n = r.text.slice(a, b).replace(/\s+/g, ' ').trim(); if (n.length <= 25) continue;
-    const k = r.type + r.item + '|' + n; let m = part.get(k); if (!m) part.set(k, m = new Map()); if (!m.has(r)) m.set(r, [a, b]);
+  const groups = off.has('같은 문장') ? [] : sameSentences();
+  /* 띄어쓰기와 문장부호를 빼고 비교해, 두 명 이상이 dupMin자 넘게 똑같이 쓴 곳을 찾음 */
+  function sameSentences() {
+    const out = [], used = new Set(), bucket = new Map(), put = (k, r) => bucket.has(k) ? bucket.get(k).push(r) : bucket.set(k, [r]);
+    for (const r of recs) if (r.sen && !EMPTY_OK.test(r.text.trim())) put('a|' + r.type + '|' + r.item, r);
+    for (const r of recs) if (r.sen && r.cls && !EMPTY_OK.test(r.text.trim())) put('s|' + r.cls + '|' + r.no, r);   // 한 학생의 여러 항목
+    for (const [key, list] of bucket) {
+      if (list.length < 2) continue;
+      const nodes = [], seen = new Map(), up = []; const root = x => { while (up[x] !== x) x = up[x] = up[up[x]]; return x; };
+      list.forEach(r => r.sen.forEach(([a, b], si) => {
+        const pos = []; let n = ''; for (let i = a; i < b; i++) if (/[가-힣A-Za-z0-9]/.test(r.text[i])) { pos.push(i); n += r.text[i]; }
+        if (n.length < 12) return;
+        const id = nodes.length, hit = new Uint8Array(n.length), K = Math.min(dupMin, n.length); nodes.push({ r, si, pos, n, hit }); up.push(id);
+        for (let i = 0; i + K <= n.length; i++) {
+          const g = K < dupMin ? '=' + n : n.substr(i, K), p = seen.get(g);
+          if (!p) { seen.set(g, [id, i]); continue; }
+          const o = nodes[p[0]]; if (o.r === r) continue;
+          hit.fill(1, i, i + K); o.hit.fill(1, p[1], p[1] + K); up[root(id)] = root(p[0]);
+        }
+      }));
+      const cl = new Map(); nodes.forEach((x, i) => { if (x.hit.includes(1)) { const k = root(i); cl.has(k) ? cl.get(k).push(x) : cl.set(k, [x]); } });
+      for (const g of cl.values()) {
+        const rs = [...new Set(g.map(x => x.r))]; if (rs.length < 2) continue;
+        if (rs.every(r => same.has(r)) && new Set(rs.map(r => r.text)).size === 1) continue;     // 글 전체가 같은 경우는 '같은 글'로 이미 알림
+        const mem = [], crowd = new Set(list.map(r => r.cls + r.no)).size, many = new Set(rs.map(r => r.cls + r.no)).size, common = key[0] === 'a' && many >= 8 && many >= crowd / 2;
+        for (const x of g) {
+          const k = x.r.id + '|' + x.r.item + x.r.term + x.r.no + '|' + x.si; if (used.has(k)) continue; used.add(k);
+          const seg = []; for (let i = 0; i < x.n.length; i++) if (x.hit[i]) { const s = i; while (x.hit[i + 1]) i++; seg.push([x.pos[s], x.pos[i] + 1]); }
+          const whole = x.hit.reduce((a, b) => a + b, 0) >= x.n.length * .9, one = key[0] === 's';
+          const oth = rs.filter(y => y !== x.r), lab = one ? oth.map(y => y.item + (y.term ? ` ${y.term}학기` : '')).join(', ') : names2(oth, x.r);
+          const mk = common ? (rec, lv, cat, s, e, why, fix) => ({ rec, lv, cat, s, e, hit: rec.text.slice(s, e), why, fix, ref: '' }) : F;
+          const f = mk(x.r, '확인', '같은 문장', seg[0][0], seg[0][1], `${lab} 글과 ${whole ? '문장이 같습니다' : '문장 일부가 같습니다'}. 공통 활동 설명이면 괜찮습니다.`, '학생마다 다르게 쓰기');
+          if (f) { if (seg.length > 1) f.more = seg; f.sen = x.r.sen[x.si]; f.whole = whole; mem.push(f); }
+        }
+        if (mem.length) { const id = out.length; mem.forEach(f => f.group = id); out.push({ list: mem, one: key[0] === 's', common }); }
+      }
+    }
+    return out;
   }
-  for (const m of part.values()) if (m.size > 2) for (const [r, [a, b]] of m) if (!same.has(r)) F(r, '확인', '같은 문장', a, b, `${m.size}명이 같은 문장을 씁니다(${names([...m.keys()], r)}). 공통 활동 설명이면 괜찮습니다.`);
+  function names2(l, me) { const o = [...new Set(l.map(x => (x.cls === me.cls ? '' : x.cls + ' ') + x.no + '번'))]; return o.slice(0, 8).join(', ') + (o.length > 8 ? ` 외 ${o.length - 8}명` : ''); }
+  const variants = off.has('표기 통일') ? [] : unify();
+  /* 같은 말을 붙여 쓰기도 하고 띄어 쓰기도 한 곳: 등록한 이름, 없으면 더 많이 쓴 쪽으로 */
+  function unify() {
+    const flatK = x => x.replace(/[\s·ㆍ・‧]/g, ''), use = new Map(), took = new Map(), out = [];
+    const add = (k, form, r, s, e) => { if (!use.has(k)) use.set(k, new Map()); const m = use.get(k); m.has(form) ? m.get(form).push([r, s, e]) : m.set(form, [[r, s, e]]); };
+    const free = (r, s, e) => !(took.get(r) || []).some(([a, b]) => s < b && a < e), take = (r, s, e) => took.has(r) ? took.get(r).push([s, e]) : took.set(r, [[s, e]]);
+    const reg = new Map(regNames.map(n => [flatK(n), n.trim()]));
+    for (const k of [...reg.keys()].sort((a, b) => b.length - a.length)) {
+      const re = new RegExp('(?<![가-힣A-Za-z0-9])' + [...k].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s·ㆍ・‧]*'), 'g');
+      for (const r of recs) for (const m of r.text.matchAll(re)) if (free(r, m.index, m.index + m[0].length)) { take(r, m.index, m.index + m[0].length); add(k, m[0], r, m.index, m.index + m[0].length); }
+    }
+    const tok = recs.map(r => [...r.text.matchAll(/[가-힣A-Za-z0-9]+/g)].map(m => [m.index, m[0], m[0].length < 2 || VERBAL.test(m[0]), stem(m[0])]));
+    const solo = new Set(); for (const l of tok) for (const [, , , k] of l) if (k.length > 3 && /^[가-힣]+$/.test(k)) solo.add(k);
+    const head = new Set([...solo].map(k => k.slice(0, 4)));
+    for (const n of [4, 3, 2, 1]) recs.forEach((r, ri) => {
+      const l = tok[ri];
+      for (let i = 0; i + n <= l.length; i++) {
+        if (n > 1) { let bad = false; for (let x = i; x < i + n - 1; x++) if (l[x][2]) { bad = true; break; } if (bad) continue; }
+        const end = l[i + n - 1], part = n > 1 ? l.slice(i, i + n) : [l[i]]; if (n > 1 && part.some((p, x) => x && r.text.slice(part[x - 1][0] + part[x - 1][1].length, p[0]) !== ' ')) continue;
+        const j = n > 1 ? part.map(p => p[1]).join('') : end[1]; if (j.length < 4 || !head.has(j.slice(0, 4))) continue;
+        const k = n > 1 ? stem(j) : end[3]; if (!solo.has(k) || reg.has(k)) continue;
+        const cut = j.length - k.length; if (cut >= end[1].length) continue;
+        const s = part[0][0], e = end[0] + end[1].length - cut; if (!free(r, s, e)) continue;
+        if (n > 1) take(r, s, e); add(k, r.text.slice(s, e), r, s, e);
+      }
+    });
+    for (const [k, m] of use) {
+      const want = reg.get(k), forms = [...m].sort((a, b) => b[1].length - a[1].length || b[0].length - a[0].length); if (!want && forms.length < 2) continue;
+      const pick = want || forms[0][0], cnt = forms.map(([f, l]) => `'${f}' ${l.length}번`).join(', '); let hit = 0;
+      for (const [f, l] of forms) if (f !== pick) for (const [r, s, e] of l) if (F(r, '주의', '표기 통일', s, e, want ? `등록한 이름은 '${want}'입니다.` : `같은 말의 띄어쓰기가 서로 다릅니다(${cnt}).`, pick)) hit++;
+      if (hit) out.push({ key: k, pick, reg: !!want, forms: forms.map(([f, l]) => [f, l.length]) });
+    }
+    return out.sort((a, b) => b.forms.reduce((x, y) => x + y[1], 0) - a.forms.reduce((x, y) => x + y[1], 0));
+  }
   // 입력되지 않은 과목
   const missing = [], roster = new Map(), subj = new Map();
   for (const r of recs) {
@@ -706,7 +820,7 @@ function analyze(recs, cfg) {
   }
   const rank = { '위반': 0, '주의': 1, '확인': 2 };
   all.sort((a, b) => rank[a.lv] - rank[b.lv] || (a.s ?? -1) - (b.s ?? -1));
-  return { findings: all, missing };
+  return { findings: all, missing, groups, variants };
 }
 
 /* ===== 5. 엑셀 만들기 ===== */
@@ -741,7 +855,7 @@ function writeXlsx(sheets) {
   for (const x of list) { out.set(x, p); p += x.length; }
   return out;
 }
-function report({ findings, missing }, recs) {
+function report({ findings, missing, groups = [], variants = [] }, recs) {
   const ctx = f => f.s == null ? '' : (f.s > 15 ? '…' : '') + f.rec.text.slice(Math.max(0, f.s - 15), f.e + 15) + (f.e + 15 < f.rec.text.length ? '…' : '');
   const a = [['반', '번호', '종류', '항목', '학기', '단계', '분류', '문제 표현', '앞뒤 문맥', '이유', '대체 표현·고칠 방향', '근거', '처리', '파일']];
   const ord = [...findings].sort((x, y) => x.rec.cls.localeCompare(y.rec.cls, 'ko', { numeric: true }) || x.rec.no - y.rec.no);
@@ -750,7 +864,9 @@ function report({ findings, missing }, recs) {
   const g = new Map(); for (const f of findings) { const k = [f.lv, f.cat, f.hit.length > 40 ? '' : f.hit, f.fix].join('\u0001'); g.set(k, (g.get(k) || 0) + 1); }
   const b = [['단계', '분류', '문제 표현', '대체 표현·고칠 방향', '횟수'], ...[...g].sort((x, y) => y[1] - x[1]).map(([k, n]) => [...k.split('\u0001'), n])];
   const c = [['반', '번호', '종류', '항목', '학기', '바이트', '최대 바이트', '남은 바이트'], ...recs.map(r => [r.cls, +r.no, r.type, r.item, r.term, r.bytes, LIMIT[r.type], LIMIT[r.type] - r.bytes])];
-  return writeXlsx([{ name: '검토 결과', rows: a, widths: [11, 6, 7, 18, 6, 7, 11, 20, 42, 46, 26, 24, 10, 16] }, { name: '표현별 합계', rows: b, widths: [8, 12, 30, 34, 8] }, { name: '글자 수', rows: c, widths: [11, 6, 7, 22, 6, 9, 11, 11] }]);
+  const d = [['묶음', '반', '번호', '항목', '학기', '구분', '같은 부분', '공통 활동으로 보임'], ...groups.flatMap((g, i) => g.list.map(f => [i + 1, f.rec.cls, +f.rec.no, f.rec.item, f.rec.term, f.whole ? '문장 전체' : '문장 일부', (f.more || [[f.s, f.e]]).map(([s, e]) => f.rec.text.slice(s, e)).join(' … '), g.common ? '예' : '']))];
+  const v = [['맞출 표기', '정한 기준', '글에 쓰인 표기'], ...variants.map(x => [x.pick, x.reg ? '등록한 이름' : '더 많이 쓴 표기', x.forms.map(([f, n]) => `${f} (${n}번)`).join(', ')])];
+  return writeXlsx([{ name: '검토 결과', rows: a, widths: [11, 6, 7, 18, 6, 7, 11, 20, 42, 46, 26, 24, 10, 16] }, { name: '표현별 합계', rows: b, widths: [8, 12, 30, 34, 8] }, { name: '글자 수', rows: c, widths: [11, 6, 7, 22, 6, 9, 11, 11] }, { name: '같은 문장', rows: d, widths: [7, 11, 6, 20, 6, 11, 80, 18] }, { name: '표기 통일', rows: v, widths: [24, 18, 60] }]);
 }
 return { clubOf, readBook, parseBook, analyze, report, writeXlsx, bytes, sentences, splitWords, DEFAULT_WORDS, DEFAULT_ALLOW, DEFAULT_SET, LIMIT };
 })();
@@ -762,28 +878,35 @@ const KEY = 'saenggibu-review-2026', LV = ['위반', '주의', '확인'];
 const DESC = { '위반': '기재요령에서 금지한 내용', '주의': '고치는 것을 권하는 표현', '확인': '문맥을 보고 판단할 내용' };
 const I = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
+  dup: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2M11 12.5h6M11 15.5h4"/>', tag: '<path d="M4 5h8l8 8-7 7-9-9z"/><circle cx="8.5" cy="9" r="1"/>', book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   sum: '<path d="M4 5l1.5 1.5L8 4M4 12l1.5 1.5L8 11M4 19l1.5 1.5L8 18M12 5.5h8M12 12.5h8M12 19.5h8"/>', send: '<path d="M20 4L10 14M20 4l-6 17-4-7-7-4z"/>',
   doc: '<rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 9h8M8 13h8M8 17h4"/>', area: '<rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/>',
   word: '<path d="M4 6h16M4 12h16M4 18h9"/><circle cx="18" cy="18" r="2"/>', edit: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/>', file: '<path d="M12 16V5M8 9l4-4 4 4"/><path d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/>',
   '위반': '<circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/>', '주의': '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>', '확인': '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
 };
-const VIEWS = { sum: ['sum', '종합해서 보기'], list: ['doc', '문안으로 보기'], area: ['area', '영역별로 모아 보기'], word: ['word', '표현별로 모아 보기'], words: ['edit', '단어 관리'], send: ['send', '보내기 설정'], dates: ['cal', '날짜 설정'], files: ['file', '파일과 사용법'] };
+const VIEWS = { sum: ['sum', '종합해서 보기'], list: ['doc', '문안으로 보기'], area: ['area', '영역별로 모아 보기'], word: ['word', '표현별로 모아 보기'], dup: ['dup', '같은 문장 찾기'], words: ['edit', '단어 관리'], send: ['send', '보내기 설정'], names: ['tag', '활동 명칭'], rules: ['book', '검사 기준'], set: ['gear', '검사 설정'], files: ['file', '파일과 사용법'] };
 
 /* ---- 저장되는 설정(단어와 날짜만) ---- */
 const SHEET = '';
 const okSheet = u => /^https:\/\/docs\.google\.com\/spreadsheets\/\S+$/.test(u), okHook = u => /^https:\/\/script\.google\.com\/(?:a\/)?macros\/\S+\/exec$/.test(u);
-const DATA = ['sum', 'list', 'area', 'word'];
-const fresh = () => ({ sheet: SHEET, hook: '', mode: 'msg', words: Core.DEFAULT_WORDS.map(w => ({ ...w })), allow: [...Core.DEFAULT_ALLOW], set: { ...Core.DEFAULT_SET } });
+const DATA = ['sum', 'list', 'area', 'word', 'dup'];
+const TOP = ['names', 'rules', 'set'];   // 위쪽 메뉴에 두는 화면
+const CATS = [['기재 불가', '위반', '상호명, 기관명, 대학명, 학교명처럼 쓸 수 없는 말', 'p.18~19'], ['글자 수', '위반', '창체와 과세특 1500바이트, 행발 900바이트 초과. 공통과목 1과 2는 합산', 'p.208'],
+  ['맞춤법', '주의', '자주 틀리는 표현과 띄어쓰기, 조사 겹침', '한글 맞춤법'], ['표기 통일', '주의', "'자기주도학습'과 '자기 주도 학습'처럼 띄어쓰기가 서로 다른 말", ''], ['띄어쓰기', '주의', '두 번 띄어 쓴 곳, 쉼표 뒤, 문단 첫머리와 괄호 안쪽의 빈칸', ''], ['문장부호', '주의', '마침표 빠짐, 겹친 부호, 짝이 안 맞는 따옴표와 괄호', ''], ['끝맺음', '주의', "'~함, ~임'처럼 명사형으로 끝나지 않은 문장", 'p.30'],
+  ['유의어', '주의', '다른 말로 바꾸는 것을 권하는 말', '유의어 예시 자료'], ['영문', '주의', '한글로 풀어 쓸 영문', 'p.28'], ['외국 문자', '주의', '한자, 일본어 등', 'p.28'], ['특수문자', '주의', '문단 번호와 기호', 'p.30'], ['가운뎃점', '주의', '가운뎃점', 'p.30'], ['따옴표', '주의', '한글 프로그램에서 온 둥근 따옴표', ''], ['같은 글', '주의', '글 전체가 다른 학생과 같음', 'p.82, p.95'],
+  ['같은 문장', '확인', '두 명 이상이 똑같이 쓴 문장이나 긴 구절', ''], ['짧은 글', '확인', '200바이트가 안 되는 글', ''], ['긴 문장', '확인', '150자를 넘는 문장', ''], ['빈칸', '확인', '내용이나 희망분야가 비어 있음', ''], ['날짜', '확인', '없는 날짜, 학년도 밖의 날짜', ''], ['재임기간', '확인', '임원 재임기간과 학기 날짜', 'p.83'], ['항목 이름', '확인', '3학년의 자율활동 이름', 'p.83'],
+  ['학교 노출', '확인', '지역이나 학교를 짐작할 수 있는 말', 'p.19'], ['대회·수상', '확인', '대회 참가와 수상 사실', 'p.18~19, p.61'], ['시험·자격', '확인', '모의고사, 자격증', 'p.18~19, p.66'], ['논문·출판·특허', '확인', '논문, 출간, 특허', 'p.18~19, p.82'], ['해외 활동', '확인', '해외 봉사와 연수', 'p.18~19'], ['부모·친인척', '확인', '부모나 친인척의 직업', 'p.18~19'], ['기관·강사', '확인', '구체적인 기관과 강사 이름', 'p.18~19']];
+const fresh = () => ({ sheet: SHEET, hook: '', mode: 'msg', off: [], names: [], dupMin: 30, words: Core.DEFAULT_WORDS.map(w => ({ ...w })), allow: [...Core.DEFAULT_ALLOW], set: { ...Core.DEFAULT_SET } });
 let cfg = fresh();
 const okCfg = c => c && Array.isArray(c.words) && c.words.every(w => w && typeof w.words === 'string' && LV.includes(w.lv)) && Array.isArray(c.allow) && c.allow.every(a => typeof a === 'string');
-const clean = c => ({ sheet: okSheet(c.sheet) ? c.sheet : SHEET, hook: okHook(c.hook) ? c.hook : '', mode: c.mode === 'sheet' ? 'sheet' : 'msg', words: c.words.map(w => ({ lv: w.lv, words: w.words, fix: String(w.fix || ''), why: String(w.why || ''), ref: String(w.ref || '') })), allow: [...new Set(c.allow)], set: { ...Core.DEFAULT_SET, ...Object.fromEntries(Object.entries(c.set || {}).filter(([k, v]) => k in Core.DEFAULT_SET && typeof v === 'string')) } });
+const clean = c => ({ sheet: okSheet(c.sheet) ? c.sheet : SHEET, hook: okHook(c.hook) ? c.hook : '', mode: c.mode === 'sheet' ? 'sheet' : 'msg', off: (Array.isArray(c.off) ? c.off : []).filter(x => CATS.some(k => k[0] === x)), names: (Array.isArray(c.names) ? c.names : []).filter(x => typeof x === 'string'), dupMin: Math.min(100, Math.max(15, +c.dupMin || 30)), words: c.words.map(w => ({ lv: w.lv, words: w.words, fix: String(w.fix || ''), why: String(w.why || ''), ref: String(w.ref || '') })), allow: [...new Set(c.allow)], set: { ...Core.DEFAULT_SET, ...Object.fromEntries(Object.entries(c.set || {}).filter(([k, v]) => k in Core.DEFAULT_SET && typeof v === 'string')) } });
 try { const c = JSON.parse(localStorage.getItem(KEY)); if (okCfg(c)) cfg = clean(c); } catch { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { } };
 // 주소 끝의 #sheet=시트ID 로 열면 그 시트를 기억함 (공개된 코드에 시트 주소를 적지 않으려고)
 { const m = location.hash.match(/^#sheet=([\w-]{20,})$/); if (m) { cfg.sheet = `https://docs.google.com/spreadsheets/d/${m[1]}/edit`; save(); try { history.replaceState(null, '', location.pathname + location.search); } catch { } } }
 
 /* ---- 상태 ---- */
-let books = [], recs = [], res = { findings: [], missing: [] }, byRec = new Map(), view = 'files', shown = 20, groups = [], areas = [];
+let books = [], recs = [], res = { findings: [], missing: [], groups: [], variants: [] }, byRec = new Map(), view = 'files', shown = 20, groups = [], areas = [];
 const opened = new Set();
 const done = new Map(), keep = new Set();           // 처리 표시: 창을 닫으면 사라짐
 const flt = { cls: null, no: '', item: '', cat: '', lv: new Set(LV), state: 'todo', q: '', kind: 'fix' };
@@ -836,7 +959,7 @@ async function addFiles(files) {
 function setCls(b, v) { b.cls = v; for (const r of b.recs) { r.cls = v; const g = v.match(/^([1-3])학년/); if (g) r.grade = g[1]; } }
 function run() {
   recs = books.flatMap(b => b.recs);
-  res = recs.length ? Core.analyze(recs, cfg) : { findings: [], missing: [] };
+  res = recs.length ? Core.analyze(recs, cfg) : { findings: [], missing: [], groups: [], variants: [] };
   byRec = new Map(recs.map(r => [r, []])); const nth = new Map();
   for (const f of res.findings) {
     const k = [f.rec.id, f.cat, f.hit, f.hit ? '' : f.why].join('\u0001'), n = nth.get(k) || 0; nth.set(k, n + 1);
@@ -860,15 +983,15 @@ const refilter = () => { shown = 20; keep.clear(); draw(); };
 function draw() {
   const has = recs.length > 0, data = DATA.includes(view);
   document.body.classList.toggle('empty', !has);
-  $('#nav').innerHTML = Object.entries(VIEWS).map(([k, [i, l]]) => `<button data-view="${k}" ${k === view ? 'aria-current="page"' : ''} ${!has && k !== 'files' ? 'disabled' : ''}>${I(ICON[i])}<span>${l}</span></button>`).join('');
+  $('#nav').innerHTML = Object.entries(VIEWS).filter(([k]) => !TOP.includes(k)).map(([k, [i, l]]) => `<button data-view="${k}" ${k === view ? 'aria-current="page"' : ''} ${!has && k !== 'files' ? 'disabled' : ''}>${I(ICON[i])}<span>${l}</span></button>`).join('');
   $('#side2').hidden = !(has && data); $('#overview').hidden = !(has && data); $('#bar').hidden = !(has && data);
-  $('#search').hidden = $('#xlsx').hidden = !has;
+  $('#search').hidden = !has; $$('#tools button').forEach(b => { b.disabled = !has && !['rules', 'set', 'names'].includes(b.dataset.view); b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); $('#print').hidden = !!window.claude?.use;
   $('#alerts').innerHTML = books.flatMap(b => b.warn.map(w => `<p class="note"><b>개인정보 확인</b> ${esc(b.name)}: ${esc(w)}</p>`)).join('')
     + (has && data && books.some(b => !b.cls) ? `<p class="note"><b>반 확인</b> ${esc(books.filter(b => !b.cls).map(b => b.name).join(', '))}에 반이 적혀 있지 않습니다. <button class="text" data-view="files">반 적기</button></p>` : '');
   for (const k of Object.keys(VIEWS)) $('#v-' + k).hidden = k !== view;
   if (has && data) chrome();
   $('#kinds').hidden = view !== 'sum'; $('#sendAll').disabled = !recs.length;
-  ({ sum: drawSum, send: drawSend, list: drawList, area: drawArea, word: drawWord, words: drawWords, dates: drawDates, files: drawFiles })[view]();
+  ({ sum: drawSum, send: drawSend, list: drawList, area: drawArea, word: drawWord, words: drawWords, dup: drawDup, names: drawNames, rules: drawRules, set: drawSet, files: drawFiles })[view]();
 }
 function chrome() {
   // 번호판
@@ -978,7 +1101,7 @@ async function pushSheet(btn) {
 
 /* ---- 종합: 영역, 동아리, 과목별로 몇 번 어느 부분 ---- */
 const KIND = { fix: '고칠 것 모두', spell: '맞춤법', punct: '문장부호', need: '수정 필요', all: '확인할 것까지' };
-const kindOf = f => f.lv === '확인' ? 'check' : ['맞춤법', '띄어쓰기'].includes(f.cat) ? 'spell' : ['문장부호', '따옴표', '가운뎃점'].includes(f.cat) ? 'punct' : 'need';
+const kindOf = f => f.lv === '확인' ? 'check' : ['맞춤법', '띄어쓰기', '표기 통일'].includes(f.cat) ? 'spell' : ['문장부호', '따옴표', '가운뎃점'].includes(f.cat) ? 'punct' : 'need';
 const KNAME = { spell: '맞춤법', punct: '문장부호', need: '수정 필요', check: '확인' };
 const kindOk = f => { const k = kindOf(f); return flt.kind === 'all' || flt.lv.size === 1 && flt.lv.has('확인') || (flt.kind === 'fix' ? k !== 'check' : k === flt.kind); };
 const visible = () => res.findings.filter(f => fOk(f) && stateOk(f) && (view !== 'sum' || kindOk(f)));
@@ -999,7 +1122,7 @@ function drawArea() {
     return `<section class="card area"><header><h3>${esc(k)}</h3><strong>${l.length}</strong><p class="lvs">${LV.filter(x => n.get(x)).map(x => `<b class="lv ${x}">${x} ${n.get(x)}</b>`).join('')}</p><button data-toggle="${i}" aria-expanded="${on}">${on ? '원문 접기' : '원문 펼치기'}</button><button class="pri" data-areamsg="${i}">보내기</button></header><p class="chips">${rs.map(([r, x]) => `<button data-open="${i}" data-jump="${recs.indexOf(r)}" title="지적 ${x.length}개">${r.no}</button>`).join('')}</p>${on ? `<div class="docs">${rs.map(x => card(x[0])).join('')}</div>` : ''}</section>`;
   }).join('') || '<div class="card none"><h3>조건에 맞는 영역이 없습니다</h3></div>');
 }
-const LONG = [[/^\d+바이트.*/, '글자 수를 확인하세요.'], [/^글 전체가.*/, '글 전체가 다른 학생과 같습니다.'], [/^\d+명이 같은.*/, '여러 명이 같은 문장을 씁니다.'], [/^한 문장이 \d+자.*/, '한 문장이 150자를 넘습니다.']];
+const LONG = [[/^\d+바이트.*/, '글자 수를 확인하세요.'], [/^글 전체가.*/, '글 전체가 다른 학생과 같습니다.'], [/^.* 글과 문장.*/, '다른 글과 같은 문장이 있습니다.'], [/^한 문장이 \d+자.*/, '한 문장이 150자를 넘습니다.']];
 function drawWord() {
   const g = new Map();
   for (const f of res.findings) if (fOk(f) && stateOk(f)) { const h = canAllow(f) ? f.hit.trim() : '', k = [f.lv, f.cat, h, f.fix].join('\u0001'); g.has(k) ? g.get(k).l.push(f) : g.set(k, { f, h, l: [f] }); }
@@ -1025,9 +1148,51 @@ function drawSend() {
   <label class="url"><span>자동 입력 주소 <small class="dim">선택. 앱스 스크립트 웹 앱 주소(/exec로 끝남)</small></span><input id="hookIn" value="${esc(cfg.hook)}" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false"></label><p class="dim">비워 두면 복사한 뒤 시트에 붙여 넣습니다. 주소를 넣으면 버튼 한 번으로 들어갑니다.${window.claude?.use ? ' 자동 입력은 내려받은 프로그램 파일에서만 됩니다.' : ''}</p></section>`;
 }
 const SETL = { t1s: '1학기 시작일', t1e: '1학기 종료일', t2s: '2학기 시작일', ye: '학년말(1, 2학년)', grad: '졸업일(3학년)' };
-function drawDates() {
-  $('#v-dates').innerHTML = `<section class="card pad"><h2>임원 재임기간 기준</h2><p class="dim">재임기간이 이 날짜와 다르면 '확인'으로 표시합니다. 연수 자료에 3학년 졸업일이 2027.01.05.와 2027.01.06.로 다르게 적혀 있어 비워 두었습니다.</p><div class="dates">${Object.entries(SETL).map(([k, l]) => `<label>${l}<input data-set="${k}" value="${esc(cfg.set[k])}" placeholder="2027.01.05"></label>`).join('')}</div></section>`;
+function drawSet() {
+  $('#v-set').innerHTML = `<section class="card pad"><header class="vh"><h2>검사할 내용</h2><button data-act="allon" ${cfg.off.length ? '' : 'disabled'}>모두 켜기</button></header><p class="dim">필요 없는 검사는 끄세요. 바로 다시 검사하고 이 컴퓨터에 저장합니다.</p>
+  <div class="checks">${CATS.map(([k, lv, d]) => `<label><input type="checkbox" data-off="${esc(k)}" ${cfg.off.includes(k) ? '' : 'checked'}><span><b>${esc(k)}</b><small>${esc(d)}</small></span></label>`).join('')}</div></section>
+  <section class="card pad"><h2>같은 문장 기준</h2><p class="dim">문장 전체가 같으면 길이가 짧아도 찾습니다. 일부만 같을 때는 아래 글자 수 이상 이어서 같아야 찾습니다. 띄어쓰기와 문장부호는 빼고 셉니다.</p><div class="dates"><label>이어서 같은 글자 수<input id="dupMin" type="number" min="15" max="100" value="${cfg.dupMin}"></label></div></section>
+  <section class="card pad"><h2>임원 재임기간 기준</h2><p class="dim">재임기간이 이 날짜와 다르면 '확인'으로 표시합니다. 연수 자료에 3학년 졸업일이 2027.01.05.와 2027.01.06.로 다르게 적혀 있어 비워 두었습니다.</p><div class="dates">${Object.entries(SETL).map(([k, l]) => `<label>${l}<input data-set="${k}" value="${esc(cfg.set[k])}" placeholder="2027.01.05"></label>`).join('')}</div></section>`;
 }
+function drawRules() {
+  $('#v-rules').innerHTML = `<section class="card pad"><h2>검사 기준</h2><p class="dim">쪽수는 2026 학교생활기록부 기재요령(고등학교)입니다. 끄고 켜기는 [검사 설정], 금지어 목록은 [단어 관리]에서 합니다.</p><div class="scroll"><table><thead><tr><th>단계</th><th>검사</th><th>찾는 내용</th><th>근거</th></tr></thead><tbody>${CATS.map(([k, lv, d, p]) => `<tr><td><b class="lv ${lv}">${lv}</b></td><td class="nw"><b>${esc(k)}</b>${cfg.off.includes(k) ? ' <span class="dim">꺼짐</span>' : ''}</td><td>${esc(d)}</td><td class="dim nw">${esc(p)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="card pad"><h2>찾지 못하는 것</h2><p>과장이나 허위 여부, 활동의 단순 나열, 글 속 학생 이름은 찾지 못합니다. 맞춤법은 자주 틀리는 표현을 목록으로 찾는 방식이라 모든 오류를 잡지는 못합니다. 문안의 [본문 복사]로 한글 프로그램 맞춤법 검사를 하거나 [AI 정밀 검토용 복사]를 함께 써 주세요.</p></section>`;
+}
+function drawNames() {
+  const v = res.variants;
+  $('#v-names').innerHTML = `<section class="card pad"><h2>활동 명칭 등록</h2><p class="dim">행사나 프로그램 이름을 정확한 표기로 한 줄에 하나씩 적으세요. 띄어쓰기나 가운뎃점이 다르게 쓰인 곳을 찾아 줍니다. 이 컴퓨터에 저장합니다.</p><textarea id="names" rows="6" placeholder="자기 주도 학습&#10;진로 탐색 캠프" aria-label="활동 명칭">${esc(cfg.names.join('\n'))}</textarea></section>
+  <section class="card pad"><h2>글에서 표기가 서로 다른 말</h2><p class="dim">넣은 파일에서 붙여 쓰기도 하고 띄어 쓰기도 한 말입니다. 따로 정하지 않으면 더 많이 쓴 쪽에 맞추라고 알려 줍니다. 다른 쪽이 맞으면 눌러서 바꾸세요.</p>${v.length ? `<div class="scroll"><table><thead><tr><th>쓰인 표기 (눌러서 고르기)</th><th>맞출 표기</th></tr></thead><tbody>${v.map(x => `<tr><td class="forms">${x.forms.map(([f, n]) => `<button data-pick="${esc(f)}" aria-pressed="${f === x.pick}">${esc(f)} <b>${n}</b></button>`).join('')}</td><td class="nw"><b class="fixc">${esc(x.pick)}</b> <span class="dim">${x.reg ? '등록함' : '많이 쓴 쪽'}</span></td></tr>`).join('')}</tbody></table></div>` : `<p>${recs.length ? '표기가 서로 다른 말이 없습니다.' : '파일을 넣으면 여기에 나옵니다.'}</p>`}</section>`;
+}
+/* ---- 같은 문장: 누구와 누구의 어느 문장이 같은지 나란히 ---- */
+function drawDup() {
+  const live = g => g.list.some(f => inScope(f.rec) && (g.common || flt.lv.has('확인') && stateOk(f)));
+  const l = res.groups.map((g, i) => [g, i]).filter(([g]) => live(g)), who = f => (f.rec.cls === flt.cls ? '' : f.rec.cls + ' ') + f.rec.no + '번';
+  $('#count').textContent = `같은 문장 ${l.filter(x => !x[0].common).length}묶음`;
+  const text = f => { const [a, b] = f.sen; let o = '', p = a; for (const [s, e] of f.more || [[f.s, f.e]]) { o += esc(f.rec.text.slice(p, s)) + `<mark class="확인">${esc(f.rec.text.slice(s, e))}</mark>`; p = e; } return o + esc(f.rec.text.slice(p, b)); };
+  const btn = f => `<button class="no" data-orig="${recs.indexOf(f.rec)}" title="원문 보기">${esc(who(f))}</button>`;
+  const box = ([g, i]) => {
+    const same = new Set(g.list.map(f => f.rec.text.slice(...f.sen).replace(/[\s.,'"]/g, ''))).size === 1, items = [...new Set(g.list.map(f => groupName(f.rec)))], n = new Set(g.list.map(f => f.rec)).size;
+    return `<section class="card sum"><header><h3>${esc(items.slice(0, 3).join(', '))}</h3><span class="dim">${g.one ? '한 학생의 글 ' + n + '개' : n + '명'}, ${same ? '문장이 같음' : '일부가 같음'}</span>${g.common ? '' : `<button class="pri" data-dupmsg="${i}">보내기</button>`}</header>${same ? `<p class="same">${text(g.list[0])}</p><p class="whos">${g.list.map(btn).join('')}</p>` : `<ul class="pairs">${g.list.map(f => `<li>${btn(f)}<p>${text(f)}</p></li>`).join('')}</ul>`}</section>`;
+  };
+  const a = l.filter(x => !x[0].common), c = l.filter(x => x[0].common);
+  $('#v-dup').innerHTML = `<p class="note calm">같은 부분에 색을 칠했습니다. 번호를 누르면 그 학생의 원문이 열립니다.</p>` + (a.map(box).join('') || '<div class="card none"><h3>같은 문장이 없습니다</h3></div>') + (c.length ? `<h2 class="sep">공통 활동 설명으로 보이는 문장</h2><p class="dim sepd">반의 절반 이상이 함께 쓴 문장입니다. 지적 수에는 넣지 않았습니다.</p>${c.map(box).join('')}` : '');
+}
+/* ---- AI 정밀 검토용 복사 ---- */
+const PROMPT = `너는 2026학년도 고등학교 학교생활기록부 문장을 검토하는 국어 교사다. 아래 글을 읽고 다음만 찾아 표로 정리해 줘.
+1. 맞춤법, 띄어쓰기, 문장부호 오류
+2. 문맥이 어색하거나 주어와 서술어가 맞지 않는 문장
+3. 같은 말의 표기가 서로 다른 곳
+4. 여러 학생에게 거의 같은 내용으로 쓰인 문장
+5. 대학명, 기관명, 상호명, 강사명, 교외 대회와 수상, 부모 정보처럼 쓸 수 없는 내용
+표의 열은 번호, 고칠 부분(원문 그대로), 고친 글, 이유로 해 줘. 문장은 '~함, ~임'처럼 명사형으로 끝내는 것이 원칙이다. 없는 내용을 지어내지 말고, 문제가 없는 번호는 적지 마.`;
+let aiGroups = [];
+function openAi() {
+  const m = new Map(); for (const r of recs) if (r.cls === flt.cls && r.text.trim()) { const k = itemName(r); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); }
+  aiGroups = [...m].map(([k, l]) => [k, l.sort((a, b) => a.no - b.no)]);
+  $('#aiSel').innerHTML = aiGroups.map(([k, l], i) => `<option value="${i}" ${k === flt.item ? 'selected' : ''}>${esc(k)} (${l.length}명)</option>`).join('');
+  $('#aiMsg').textContent = ''; aiText(); $('#ai').showModal();
+}
+const aiText = () => { const [k, l] = aiGroups[+$('#aiSel').value] || ['', []]; $('#aiText').value = `${PROMPT}\n\n[${k}]\n` + l.map(r => `\n${r.no}번\n${r.text}`).join('\n'); $('#aiLen').textContent = `${$('#aiText').value.length.toLocaleString()}자`; };
 function drawFiles() {
   $('#files').innerHTML = books.map((b, i) => {
     const n = new Set(b.recs.map(r => r.cls + r.no)).size, multi = new Set(b.recs.map(r => r.cls)).size > 1;
@@ -1045,6 +1210,14 @@ document.addEventListener('click', async ev => {
   else if (d.open) { const k = areas[+d.open][0]; opened.add(k); view = 'area'; draw(); keepTab(); const i = areas.findIndex(a => a[0] === k); (d.jump && $(`#v-area [data-r="${d.jump}"]`) || $(`[data-toggle="${i}"]`)?.closest('section'))?.scrollIntoView({ block: 'start' }); }
   else if (d.areamsg) openSend(areas[+d.areamsg][1].flatMap(x => x[1]));
   else if (d.wordmsg) openSend(groups[+d.wordmsg].l);
+  else if (d.dupmsg) openSend(res.groups[+d.dupmsg].list.filter(f => f.rec.cls === flt.cls));
+  else if (d.orig) { const r = recs[+d.orig]; Object.assign(flt, { cls: r.cls, no: '', item: '', cat: '', q: '', state: 'todo', lv: new Set(LV) }); opened.add(groupName(r)); view = 'area'; draw(); keepTab(); if (!$(`#v-area [data-r="${d.orig}"]`)) { flt.no = r.no; flt.state = 'every'; view = 'list'; draw(); } $(`[data-r="${d.orig}"]`)?.scrollIntoView({ block: 'start' }); }
+  else if (d.pick) { const k = d.pick.replace(/\s/g, ''); cfg.names = [...cfg.names.filter(n => n.replace(/[\s·]/g, '') !== k), d.pick]; save(); run(); toast(`'${d.pick}'에 맞추도록 등록했습니다.`); }
+  else if (d.act === 'allon') { cfg.off = []; save(); run(); }
+  else if (b.id === 'aiOpen') openAi();
+  else if (b.id === 'aiCopy') $('#aiMsg').textContent = await copy($('#aiText').value, '복사했습니다.') ? '복사했습니다. 쓰시는 AI에 붙여 넣으세요.' : '복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.';
+  else if (d.act === 'closeAi') $('#ai').close();
+  else if (b.id === 'print') { if (view === 'list') { shown = 1e9; drawList(); } window.print(); }
   else if (b.id === 'sendAll') openSend(visible());
   else if (b.id === 'msgCopy') { if (await copy($('#msgText').value, '복사했습니다. 메신저에 붙여 넣으세요.')) $('#send').close(); else $('#sendMsg').textContent = '복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.'; }
   else if (b.id === 'sheetPush') pushSheet(b);
@@ -1052,7 +1225,7 @@ document.addEventListener('click', async ev => {
   else if (d.act === 'goset') { $('#send').close(); view = 'send'; draw(); keepTab(); $('#sheetIn').focus(); }
   else if (d.act === 'cpurl') copy(cfg.sheet, '시트 주소를 복사했습니다.');
   else if (d.act === 'rsurl') { cfg.sheet = SHEET; save(); draw(); }
-  else if (d.act === 'wipe') { books = []; done.clear(); run(); toast('넣은 파일을 모두 지웠습니다.'); }
+  else if (d.act === 'wipe') { if (b.closest('#tools') && !b.dataset.sure) { const t = b.textContent; b.dataset.sure = 1; b.textContent = '한 번 더 누르면 지웁니다'; setTimeout(() => { delete b.dataset.sure; b.textContent = t; }, 4000); return; } books = []; done.clear(); keep.clear(); opened.clear(); Object.assign(flt, { cls: null, no: '', item: '', cat: '', q: '', state: 'todo', kind: 'fix', lv: new Set(LV) }); $('#errors').innerHTML = ''; run(); scrollTo(0, 0); toast('넣은 파일을 모두 지웠습니다.'); }
   else if (d.no) { flt.no = flt.no === d.no ? '' : d.no; refilter(); }
   else if (d.item) { flt.item = flt.item === d.item ? '' : d.item; refilter(); }
   else if (d.cat) { flt.cat = flt.cat === d.cat ? '' : d.cat; refilter(); }
@@ -1073,7 +1246,7 @@ document.addEventListener('click', async ev => {
   else if (d.act === 'add') { cfg.words.unshift({ lv: '위반', words: '', fix: '', why: '직접 추가한 말', ref: '' }); draw(); $('[data-w="0"]').focus(); }
   else if (d.act === 'exp') toast(await download(JSON.stringify(cfg, null, 1), '생기부검토_단어목록.json', 'application/json') || '단어 목록을 저장했습니다.');
   else if (d.act === 'imp') $('#impFile').click();
-  else if (d.act === 'reset') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '추가한 단어가 사라집니다. 한 번 더 누르면 되돌립니다'; } else { const { sheet, hook, mode } = cfg; cfg = { ...fresh(), sheet, hook, mode }; save(); run(); } }
+  else if (d.act === 'reset') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '추가한 단어가 사라집니다. 한 번 더 누르면 되돌립니다'; } else { const { sheet, hook, mode, off, names, dupMin, set } = cfg; cfg = { ...fresh(), sheet, hook, mode, off, names, dupMin, set }; save(); run(); } }
   else if (b.id === 'xlsx') { toast(await download(Core.report(res, recs), `생기부_검토결과_${today()}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') || '검토 결과를 엑셀로 저장했습니다. 학생 글이 들어 있으니 관리에 주의하세요.'); }
 });
 document.addEventListener('change', async ev => {
@@ -1096,6 +1269,10 @@ document.addEventListener('change', async ev => {
     if (k === 'sheet' ? v && !okSheet(v) : v && !okHook(v)) { toast(k === 'sheet' ? '구글 시트 주소는 https://docs.google.com/spreadsheets/로 시작합니다.' : '앱스 스크립트 주소는 https://script.google.com/macros/로 시작해 /exec로 끝납니다.'); t.value = cfg[k]; return; }
     cfg[k] = v; save(); draw(); toast('주소를 저장했습니다.');
   }
+  else if (d.off) { cfg.off = t.checked ? cfg.off.filter(x => x !== d.off) : [...cfg.off, d.off]; save(); run(); $(`[data-off="${d.off}"]`)?.focus({ preventScroll: true }); }
+  else if (t.id === 'dupMin') { cfg.dupMin = Math.min(100, Math.max(15, Math.round(+t.value) || 30)); save(); run(); }
+  else if (t.id === 'names') { cfg.names = [...new Set(t.value.split('\n').map(x => x.trim().replace(/\s+/g, ' ')).filter(x => x.length > 1))]; save(); run(); toast('활동 명칭을 저장했습니다.'); }
+  else if (t.id === 'aiSel') aiText();
   else if (t.id === 'fState') { flt.state = t.value; refilter(); }
   else if (t.id === 'fCls') { flt.cls = t.value; flt.no = flt.item = ''; refilter(); }
 });
